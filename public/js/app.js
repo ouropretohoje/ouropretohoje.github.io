@@ -177,6 +177,13 @@
     return b;
   }
 
+  // Conta a matéria aberta no contador de visitas. Se ele falhar ou for bloqueado, o site segue normal.
+  function contarMateria(n) {
+    const contar = () => window.goatcounter?.count?.({ path: `/materia/${n.slug}`, title: n.titulo_popular });
+    if (window.goatcounter?.count) contar();
+    else $("contador")?.addEventListener("load", contar, { once: true });
+  }
+
   function abrirPeloEndereco() {
     const slug = decodeURIComponent((/^#materia\/(.+)$/.exec(location.hash) || [])[1] || "");
     const n = slug && noticias.find((x) => x.slug === slug);
@@ -193,6 +200,7 @@
     if (!janela.open) janela.showModal();
     janela.scrollTop = 0;
     document.title = `${n.titulo_popular} | Marco de Araújo`;
+    contarMateria(n);
   }
   const tituloDoSite = document.title;
   janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); });
