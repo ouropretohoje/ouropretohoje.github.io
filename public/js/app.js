@@ -183,7 +183,7 @@
           el("a", { class: "botao botao-linha", href: zap, target: "_blank", rel: "noopener" }, "Mandar no WhatsApp"), botaoOuvir(n)))));
     if (!janela.open) janela.showModal();
     janela.scrollTop = 0;
-    document.title = `${n.titulo_popular} | Ouro Preto Hoje`;
+    document.title = `${n.titulo_popular} | Marco de Araújo`;
   }
   const tituloDoSite = document.title;
   janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); });

@@ -35,7 +35,8 @@ button { cursor: pointer; }
 .marca img { width: 60px; height: 60px; flex: none; }
 .marca-texto { display: grid; width: max-content; }
 .marca strong { font: 400 1.6rem/1.1 var(--titulo); padding-bottom: 5px; border-bottom: 4px solid var(--vermelho); }
-.marca small { color: var(--vermelho); font-weight: 700; font-size: .9rem; padding-top: 4px; }
+.marca small { color: var(--vermelho); font-weight: 700; font-size: .95rem; letter-spacing: .26em; padding-top: 4px; }
+.secao { color: var(--vermelho); font-weight: 700; margin: 0 0 4px; }
 .busca { position: relative; flex: 0 1 370px; }
 .busca svg { position: absolute; left: 14px; top: 50%; width: 22px; translate: 0 -50%; fill: none; stroke: var(--marinho); stroke-width: 2.6; stroke-linecap: round; pointer-events: none; }
 .busca input { width: 100%; height: 48px; padding: 0 12px 0 46px; border: 2px solid var(--marinho); border-radius: 24px; background: #fff; }
