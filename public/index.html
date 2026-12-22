@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ouro Preto Hoje | Marco de Araújo, Fiscal do Povo</title>
+<meta name="description" content="O que a Prefeitura, a Câmara e o Diário Oficial de Ouro Preto decidiram, explicado em português simples e sempre com o link da fonte. Um site de Marco de Araújo, Fiscal do Povo.">
+<meta name="author" content="Marco de Araújo">
+<meta name="theme-color" content="#1F3B5E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Ouro Preto Hoje">
+<meta property="og:title" content="Ouro Preto Hoje">
+<meta property="og:description" content="As notícias da cidade em português simples, sempre com o link da fonte. Por Marco de Araújo, Fiscal do Povo.">
+<meta property="og:image" content="images/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="images/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="images/icone-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preload" href="noticias_ouro_preto.json" as="fetch" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;700&family=Archivo+Black&display=swap">
+<link rel="stylesheet" href="css/estilo.css">
+<script src="js/config.js" defer></script>
+<script src="js/app.js" defer></script>
+</head>
+<body>
+<a class="pular" href="#noticias">Pular para as notícias</a>
+
+<header class="topo">
+  <div class="largura topo-linha">
+    <a class="marca" href="./" aria-label="Ouro Preto Hoje, página inicial">
+      <img src="images/icone.svg" alt="" width="64" height="64">
+      <span class="marca-texto">
+        <strong>OURO PRETO HOJE</strong>
+        <small>Por Marco de Araújo, Fiscal do Povo</small>
+      </span>
+    </a>
+    <form class="busca" id="busca" role="search">
+      <label for="campo-busca" class="so-leitor">Procurar notícia</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+      <input id="campo-busca" type="search" placeholder="Procurar: obra, Glaura…" autocomplete="off" enterkeyhint="search">
+    </form>
+    <div class="letra" role="group" aria-label="Tamanho da letra">
+      <button type="button" id="letra-menor" aria-label="Diminuir a letra">A−</button>
+      <button type="button" id="letra-maior" aria-label="Aumentar a letra">A+</button>
+    </div>
+  </div>
+</header>
+
+<nav class="filtros" aria-label="Escolher assunto">
+  <div class="largura filtros-linha" id="filtros"></div>
+</nav>
+
+<main>
+  <h1 class="so-leitor">Notícias de Ouro Preto em português simples</h1>
+  <section id="destaque" class="destaque" aria-label="Notícia principal" hidden></section>
+
+  <section id="noticias" class="largura noticias" tabindex="-1" aria-label="Notícias">
+    <div class="noticias-topo">
+      <h2 id="titulo-lista">Últimas notícias</h2>
+      <p id="contagem" role="status"></p>
+    </div>
+    <div id="lista" class="lista"></div>
+    <div id="aviso" class="aviso" hidden></div>
+    <button type="button" id="mais" class="botao botao-linha" hidden>Mostrar mais notícias</button>
+    <noscript><p class="aviso">Para ver as notícias, ligue o JavaScript no seu navegador.</p></noscript>
+  </section>
+
+  <section class="como">
+    <div class="largura como-grade">
+      <h2>De onde vêm as notícias</h2>
+      <p>Lemos os sites da Prefeitura e da Câmara, o Diário Oficial e os jornais da região. Depois contamos o que aconteceu em palavras simples. Os resumos podem ser escritos com ajuda de inteligência artificial.</p>
+      <p>Toda notícia mostra de onde veio e tem um botão para o texto original. <strong>Se o resumo e o documento forem diferentes, vale o que está no documento.</strong></p>
+      <p class="fontes">Fontes que acompanhamos:
+        <a href="https://www.ouropreto.mg.gov.br/noticias" target="_blank" rel="noopener">Prefeitura</a>,
+        <a href="https://cmop.mg.gov.br/" target="_blank" rel="noopener">Câmara Municipal</a>,
+        <a href="https://www.ouropreto.mg.gov.br/transparencia/diario" target="_blank" rel="noopener">Diário Oficial</a>
+        e jornais da região.</p>
+    </div>
+  </section>
+
+  <section class="quem" id="quem-faz">
+    <div class="largura quem-grade">
+      <img src="images/marca-marco-de-araujo.webp" width="1200" height="223" alt="Marco de Araújo, Fiscal do Povo" loading="lazy">
+      <div>
+        <h2>Quem faz este site</h2>
+        <p>O Ouro Preto Hoje pertence a <strong>Marco de Araújo, Fiscal do Povo</strong>. É um site independente: não é da Prefeitura, da Câmara nem de nenhum órgão público.</p>
+        <p id="contatos" class="contatos" hidden></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="largura rodape-linha">
+    <p><strong>Ouro Preto Hoje</strong><br>Um site de Marco de Araújo, Fiscal do Povo</p>
+    <p id="direitos"></p>
+    <a href="#">Voltar ao começo</a>
+  </div>
+</footer>
+
+<dialog id="materia" class="materia" aria-labelledby="materia-titulo"></dialog>
+</body>
+</html>

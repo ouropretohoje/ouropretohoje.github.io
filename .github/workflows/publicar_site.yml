@@ -1,0 +1,44 @@
+name: Publicar no GitHub Pages
+
+# Se você publicar pela Vercel, pode apagar este arquivo.
+on:
+  push:
+    branches: [main]
+    paths: ["public/**", ".github/workflows/publicar_site.yml"]
+  workflow_run:
+    # O envio feito pelo robô não dispara "push", por isso o site é publicado quando ele termina.
+    workflows: ["Atualização diária das notícias"]
+    types: [completed]
+  workflow_dispatch: {}
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.envio.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - id: pages
+        uses: actions/configure-pages@v6
+      - name: Colocar o endereço completo na imagem do WhatsApp
+        env:
+          ENDERECO: ${{ steps.pages.outputs.base_url }}
+        run: sed -i "s|content=\"images/compartilhar.png\"|content=\"$ENDERECO/images/compartilhar.png\"|" public/index.html
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: public
+      - id: envio
+        uses: actions/deploy-pages@v5

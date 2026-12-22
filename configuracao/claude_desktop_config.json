@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "arquivos-do-site": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "C:\\Users\\Marco-de-Araujo\\ouro-preto-hoje"
+      ]
+    },
+    "navegador": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@playwright/mcp@latest",
+        "--headless"
+      ]
+    }
+  }
+}

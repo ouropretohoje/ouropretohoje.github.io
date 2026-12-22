@@ -1,0 +1,7 @@
+{
+  "cleanUrls": true,
+  "outputDirectory": "public",
+  "buildCommand": "",
+  "installCommand": "",
+  "framework": null
+}

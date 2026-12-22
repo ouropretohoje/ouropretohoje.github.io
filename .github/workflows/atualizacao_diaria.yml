@@ -1,0 +1,56 @@
+name: Atualização diária das notícias
+
+on:
+  schedule:
+    # 10:00 no horário mundial = 07:00 em Brasília. O GitHub pode atrasar alguns minutos.
+    - cron: "0 10 * * *"
+  workflow_dispatch: {}   # botão "Run workflow", para rodar na hora
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atualizacao-diaria
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Instalar as peças
+        run: pip install -r requirements.txt
+
+      - name: Coletar, resumir e gravar
+        run: python scripts/atualizador.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          PEXELS_API_KEY: ${{ secrets.PEXELS_API_KEY }}            # opcional
+          MODELO_CLAUDE: ${{ vars.MODELO_CLAUDE }}                 # opcional
+          USAR_FOTOS_OFICIAIS: ${{ vars.USAR_FOTOS_OFICIAIS }}     # opcional: "sim"
+
+      # Roda mesmo se o passo anterior falhou no meio: o que já estava pronto não se perde.
+      - name: Enviar para o site
+        if: ${{ !cancelled() }}
+        env:
+          DONO: ${{ github.repository_owner }}
+          DONO_ID: ${{ github.repository_owner_id }}
+        run: |
+          python -m json.tool public/noticias_ouro_preto.json > /dev/null
+          git config user.name "$DONO"
+          git config user.email "$DONO_ID+$DONO@users.noreply.github.com"
+          git add public/noticias_ouro_preto.json public/images dados
+          if git diff --cached --quiet; then
+            echo "Nada novo hoje."
+            exit 0
+          fi
+          git commit -m "Notícias de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          git pull --rebase
+          git push
