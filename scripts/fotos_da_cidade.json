@@ -119,7 +119,6 @@
       "praca tiradentes"
     ],
     "temas": [
-      "camara",
       "praca",
       "geral"
     ]
@@ -148,7 +147,6 @@
     "origem": "https://commons.wikimedia.org/wiki/File:PedroVilela_Museu_da_Inconfid%C3%AAncia_Ouro_Preto_MG_(40157510854).jpg",
     "lugares": [],
     "temas": [
-      "camara",
       "cultura",
       "documento"
     ]
@@ -315,6 +313,132 @@
     "licenca_link": "https://creativecommons.org/licenses/by/2.0",
     "origem": "https://commons.wikimedia.org/wiki/File:ALTA_20220626_104954_DSC4366_(52179278502).jpg",
     "lugares": [],
+    "temas": []
+  },
+  {
+    "arquivo": "images/cidade/casa-da-camara.webp",
+    "legenda": "Casa da Câmara, na Praça Tiradentes",
+    "autor": "Paulo SP",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Pra%C3%A7a_Tiradentes,_Ouro_Preto,_MG_-_2023-11-06_-_DSC02361.jpg",
+    "lugares": [],
+    "temas": [
+      "camara"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/casa-da-camara-porta.webp",
+    "legenda": "Entrada da Casa da Câmara, na Praça Tiradentes",
+    "autor": "Yamen",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Historic_Town_of_Ouro_Preto_Part1_017.jpg",
+    "lugares": [],
+    "temas": [
+      "camara"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/antonio-pereira-lapa.webp",
+    "legenda": "Ruínas da igreja de Nossa Senhora da Conceição da Lapa, em Antônio Pereira",
+    "autor": "Túllio F",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Igreja_Nossa_Senhora_da_Concei%C3%A7%C3%A3o_da_Lapa_(Ouro_Preto)_02.jpg",
+    "lugares": [
+      "antonio pereira"
+    ],
+    "temas": [
+      "praca",
+      "cultura"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/glaura-chafariz.webp",
+    "legenda": "Chafariz de Dom Rodrigo de Menezes, em Glaura",
+    "autor": "Barbosa.Barbosa",
+    "licenca": "Public domain",
+    "licenca_link": "",
+    "origem": "https://commons.wikimedia.org/wiki/File:Chafariz_de_Dom_Rodrigo_de_Menezes.jpg",
+    "lugares": [
+      "glaura"
+    ],
+    "temas": [
+      "agua"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/glaura-matriz.webp",
+    "legenda": "Matriz de Santo Antônio, em Glaura",
+    "autor": "Gpriebe",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_de_Santo_Ant%C3%B4nio.tif",
+    "lugares": [
+      "glaura",
+      "soares"
+    ],
+    "temas": [
+      "cafe",
+      "cultura"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/cachoeira-do-campo-rua.webp",
+    "legenda": "Rua de Cachoeira do Campo",
+    "autor": "Túllio M Franca",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Cachoeira_do_Campo.jpg",
+    "lugares": [
+      "cachoeira do campo"
+    ],
+    "temas": [
+      "transito",
+      "obras"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/bairro-cabecas.webp",
+    "legenda": "Bairro Cabeças, onde fica o Lar São Vicente de Paulo, visto do alto",
+    "autor": "User:Rkieferbaum",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:WPGT_20260303_Ouro_Preto_Per%C3%ADmetro_tombado_do_Centro_Hist%C3%B3rico_0043.jpg",
+    "lugares": [
+      "lar sao vicente",
+      "bairro cabecas"
+    ],
+    "temas": [
+      "acolhimento"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/vila-dos-engenheiros.webp",
+    "legenda": "Rodovia dos Inconfidentes, na Vila dos Engenheiros, em janeiro de 2026",
+    "autor": "Grab e colaboradores do KartaView",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://kartaview.org/details/11621692/741/track-info",
+    "acervo": "KartaView",
+    "lugares": [
+      "vila dos engenheiros"
+    ],
+    "temas": []
+  },
+  {
+    "arquivo": "images/cidade/bauxita.webp",
+    "legenda": "Rodovia dos Inconfidentes, perto da Bauxita, em janeiro de 2026",
+    "autor": "Grab e colaboradores do KartaView",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://kartaview.org/details/11621692/680/track-info",
+    "acervo": "KartaView",
+    "lugares": [
+      "bauxita",
+      "novo horizonte"
+    ],
     "temas": []
   }
 ]

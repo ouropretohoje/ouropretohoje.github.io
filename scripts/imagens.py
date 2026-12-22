@@ -2,9 +2,9 @@
 
 Ordem de tentativa:
   1. Foto oficial da Prefeitura, só se USAR_FOTOS_OFICIAIS=sim (peça autorização antes)
-  2. Foto real de Ouro Preto do acervo (fotos_da_cidade.json): primeiro pelo lugar citado, depois pelo tema
-  3. Foto gratuita do Pexels, só se houver PEXELS_API_KEY
-  4. Capa ilustrada própria, que sempre funciona
+  2. Foto real de Ouro Preto do acervo (fotos_da_cidade.json): primeiro pelo lugar citado, depois pelo tema,
+     depois uma vista da cidade
+  3. Só se o acervo falhar: foto do Pexels (com PEXELS_API_KEY) ou capa ilustrada
 
 Para pôr uma foto nova no acervo, salve em public/images/cidade e copie um bloco do fotos_da_cidade.json.
 
@@ -66,7 +66,9 @@ def _simples(texto):
 def credito_da_foto(foto):
     autor = foto["autor"].removeprefix("User:").split(" from ")[0]
     licenca = "domínio público" if foto["licenca"] == "Public domain" else foto["licenca"]
-    return f"{foto['legenda']}. Foto de arquivo: {autor} / Wikimedia Commons ({licenca})"
+    acervo = foto.get("acervo", "Wikimedia Commons")
+    fonte = f"© {autor}" if acervo in autor else f"{autor} / {acervo}"
+    return f"{foto['legenda']}. Foto de arquivo: {fonte} ({licenca})"
 
 
 def _da_cidade(tema, texto, usadas):
@@ -76,6 +78,8 @@ def _da_cidade(tema, texto, usadas):
     if not candidatas:
         # foto de um distrito só serve para matéria que fala dele
         candidatas = [f for f in acervo if tema in f["temas"] and f["lugares"] in ([], ["praca tiradentes"])]
+    if not candidatas:
+        candidatas = [f for f in acervo if "geral" in f["temas"]]  # melhor uma vista da cidade do que um desenho
     if not candidatas:
         return None
     usadas = list(usadas)

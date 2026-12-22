@@ -37,6 +37,8 @@ jobs:
         env:
           ENDERECO: ${{ steps.pages.outputs.base_url }}
         run: sed -i "s|content=\"images/compartilhar.png\"|content=\"$ENDERECO/images/compartilhar.png\"|" public/index.html
+      - name: Fazer o navegador buscar sempre a versão nova
+        run: sed -i -E "s#(css/estilo\.css|js/config\.js|js/app\.js)\"#\1?v=${GITHUB_SHA::8}\"#g" public/index.html public/fotos.html
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public

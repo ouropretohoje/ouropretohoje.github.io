@@ -10,7 +10,6 @@
   let categoria = "";
   let busca = "";
   let visiveis = POR_VEZ;
-  let abriuAqui = false;
 
   /* ---------- ajudantes ---------- */
 
@@ -87,7 +86,6 @@
   const tituloLink = (n) => el("a", { class: "titulo-link", href: `#materia/${n.slug}`, onclick: (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    abriuAqui = true;
     history.pushState(null, "", `#materia/${n.slug}`);
     abrirPeloEndereco();
   } }, n.titulo_popular);
@@ -193,10 +191,8 @@
     calar();
     document.title = tituloDoSite;
     if (location.hash.startsWith("#materia/")) {
-      if (abriuAqui) history.back();
-      else history.replaceState(null, "", location.pathname + location.search);
+      history.replaceState(null, "", location.pathname + location.search);
     }
-    abriuAqui = false;
   });
   window.addEventListener("popstate", abrirPeloEndereco);
   window.addEventListener("pagehide", calar);
@@ -268,7 +264,13 @@
   $("campo-busca").value = busca;
   desenharFiltros();
 
-  fetch(CONFIG.arquivoDeNoticias || "noticias_ouro_preto.json")
+  // Quem volta a uma aba aberta há mais de 10 minutos recebe a página atualizada.
+  const abertaEm = Date.now();
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && Date.now() - abertaEm > 600000 && !document.querySelector("dialog[open]")) location.reload();
+  });
+
+  fetch(CONFIG.arquivoDeNoticias || "noticias_ouro_preto.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(`Erro ${r.status}`); return r.json(); })
     .then((dados) => {
       noticias = preparar(Array.isArray(dados) ? dados : dados.noticias || []);
