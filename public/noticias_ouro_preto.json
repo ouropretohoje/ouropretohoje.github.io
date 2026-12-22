@@ -1,5 +1,52 @@
 [
   {
+    "titulo_popular": "IPTU sobe 4,89%: a crise é da gestão Angelo Oswaldo, mas quem paga é o povo",
+    "resumo_simples": "A Prefeitura aumentou em 4,89% a tabela que serve de base para o IPTU de 2027. O decreto do prefeito Angelo Oswaldo saiu três meses depois de outro, em que a própria gestão reconheceu que fechou 2025 no vermelho.",
+    "texto_completo": [
+      "## O que foi decidido",
+      "O Decreto nº 9.480, de 17 de dezembro, reajustou os valores da Planta Genérica de Valores. É a tabela que diz quanto vale cada imóvel para o cálculo do IPTU. Se a tabela sobe, o imposto tende a subir junto.",
+      "No mesmo dia, o Decreto nº 9.479 fixou em R$ 19.024.243,16 o custo previsto da coleta de lixo em 2027. É desse valor que sai a taxa de lixo, cobrada junto com o IPTU.",
+      "## A crise, escrita pela própria Prefeitura",
+      "Em 9 de setembro, Angelo Oswaldo assinou o Decreto nº 9.390, que segurou gastos até o fim do ano. O texto reconhece que o município terminou 2025 com déficit, ou seja, gastou mais do que arrecadou, e com contas a pagar sem dinheiro suficiente para cobrir.",
+      "O decreto traz outro número que chama a atenção: os gastos de custeio, que mantêm a máquina funcionando, cresceram 186,5% entre 2021 e 2025. Chegaram a R$ 539,28 milhões, mais de 56% da receita do município. Angelo Oswaldo é o prefeito desde janeiro de 2021. Todo esse crescimento aconteceu na gestão dele.",
+      "## O que diz o prefeito",
+      "Em entrevistas, Angelo Oswaldo culpou a queda nos repasses do ICMS, a reforma tributária e o fechamento de uma mina da Vale em Miguel Burnier, que, segundo ele, tirou cerca de R$ 6 milhões por mês da cidade. Também citou dívidas de gestões anteriores, que custam perto de R$ 2,5 milhões por mês, e disse que a Prefeitura gasta para segurar o preço da passagem e da água e para ajudar a Santa Casa.",
+      "## O que você precisa saber sobre o reajuste",
+      "Os 4,89% são a inflação de 12 meses medida pelo INPC, e o decreto cita leis municipais que tratam dessa atualização. O texto do IPTU não fala em crise. Mas, para a família, o efeito é um só: mais uma conta que sobe.",
+      "E não vem sozinha. A ajuda da Prefeitura na conta de água acaba em 31 de dezembro. Com o reajuste da tarifa, o metro cúbico da primeira faixa pode passar de R$ 1,92 para R$ 3,91."
+    ],
+    "o_que_muda_na_sua_vida": "Quem tem casa, loja ou terreno na área urbana deve receber um IPTU maior em 2027, com a taxa de lixo na mesma cobrança. As datas e o desconto ainda não foram publicados. Em 2026, quem pagou de uma vez até 10 de março teve 10% de desconto.",
+    "fiscal_cobra": "A gestão gastou mais do que arrecadou, e o morador é quem abre o carnê mais caro. Por que o custeio cresceu 186,5% em quatro anos? Em que esse dinheiro foi gasto? O que foi cortado de verdade desde setembro? Antes de cobrar mais do povo, a Prefeitura precisa mostrar essa conta.",
+    "categoria": "Prefeitura e Obras",
+    "data": "2026-12-22",
+    "fonte_nome": "Diário Oficial de Ouro Preto, edição 4049",
+    "link_original": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4078",
+    "fontes": [
+      {
+        "nome": "Diário Oficial, 17/12/2026: decretos nº 9.480 (IPTU) e nº 9.479 (taxa de lixo)",
+        "link": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4078"
+      },
+      {
+        "nome": "Diário Oficial, 09/09/2026: decreto nº 9.390 (contenção de gastos)",
+        "link": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4015"
+      },
+      {
+        "nome": "Mais Minas: reajuste do IPTU, desconto de 2026 e conta de água",
+        "link": "https://maisminas.com.br/noticias-de-ouro-preto/prefeitura-de-ouro-preto-reajusta-o-iptu-em-489-para-2027/"
+      },
+      {
+        "nome": "Jornal Geraes: prefeito detalha a situação financeira",
+        "link": "https://jornalgeraes.com.br/arrecadacao-dividas-contas-ouro-preto/"
+      },
+      {
+        "nome": "Itatiaia Ouro Preto: prefeito explica os cortes",
+        "link": "https://www.itatiaia.com.br/ouropreto/angelo-oswaldo-atribui-cortes-a-queda-na-receita-e-garante-subsidios-e-servicos-essenciais/"
+      }
+    ],
+    "url_imagem": "images/cidade/morros.webp",
+    "credito_imagem": "Casas nos morros de Ouro Preto. Foto de arquivo: enioprado / Wikimedia Commons (CC BY-SA 3.0)"
+  },
+  {
     "titulo_popular": "Prefeitura diz que cobra a Saneouro, mas assinou acordo que suspendeu punições",
     "resumo_simples": "Com a falta de água em Cachoeira do Campo, Glaura e Santo Antônio do Leite, a Prefeitura publicou nota dizendo que fiscaliza o contrato e cobra soluções. A nota não conta que, em 2023, a própria Prefeitura assinou uma mudança no contrato. Ela suspendeu as metas e as punições à empresa até o fim de um Plano de Ação. A agência que regula o serviço escreveu, na época, que não era aconselhável suspender tudo de uma vez.",
     "o_que_muda_na_sua_vida": "Segundo a reportagem, enquanto esse plano estiver valendo, a empresa pode descumprir metas sem ser punida. A Saneouro culpa as chuvas dos últimos três meses e não deu previsão para a água voltar ao normal.",
@@ -140,18 +187,6 @@
     "link_original": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4079",
     "url_imagem": "images/cidade/casario.webp",
     "credito_imagem": "Casario do Centro Histórico. Foto de arquivo: upslon / Wikimedia Commons (CC BY 2.0)"
-  },
-  {
-    "titulo_popular": "IPTU de 2027 vai ficar mais caro: tabela da Prefeitura sobe 4,89%",
-    "resumo_simples": "A Prefeitura aumentou em 4,89% os valores da tabela usada para calcular o IPTU de 2027. O aumento segue a inflação dos últimos 12 meses, medida pelo INPC.",
-    "o_que_muda_na_sua_vida": "Quem tem casa, loja ou terreno deve pagar um IPTU maior em 2027. A taxa de coleta de lixo vem junto na mesma cobrança. A publicação não informa as datas de pagamento nem se haverá desconto.",
-    "fiscal_cobra": "O carnê sobe. E o serviço, melhora? A Prefeitura precisa avisar já as datas e o desconto, para a família se planejar.",
-    "categoria": "Diário Oficial Resumido",
-    "data": "2026-12-17",
-    "fonte_nome": "Diário Oficial de Ouro Preto, edição 4049",
-    "link_original": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4078",
-    "url_imagem": "images/cidade/vista-da-cidade.webp",
-    "credito_imagem": "Vista do Centro Histórico. Foto de arquivo: Leandro Neumann Ciuffo / Wikimedia Commons (CC BY 2.0)"
   },
   {
     "titulo_popular": "Titão é eleito presidente da Câmara para 2027 e 2028",

@@ -83,6 +83,15 @@
       "aria-label": `${textoDoBotao(n)}: ${n.titulo_popular} (abre em outra aba)`
     }, textoDoBotao(n)) : null;
   }
+  // Campos opcionais, para matérias mais completas: "texto_completo" (parágrafos; "## " vira subtítulo) e "fontes".
+  const paragrafos = (n) => (Array.isArray(n.texto_completo) ? n.texto_completo.map(String) : []);
+  const textoCompleto = (n) => (paragrafos(n).length
+    ? el("div", { class: "texto" }, ...paragrafos(n).map((p) => (p.startsWith("## ") ? el("h3", {}, p.slice(3)) : el("p", {}, p)))) : null);
+  function listaDeFontes(n) {
+    const boas = (Array.isArray(n.fontes) ? n.fontes : []).filter((f) => f && f.nome && enderecoSeguro(f.link));
+    return boas.length ? el("div", { class: "lista-fontes" }, el("b", {}, "Fontes desta matéria"),
+      el("ul", {}, ...boas.map((f) => el("li", {}, el("a", { href: f.link, target: "_blank", rel: "noopener" }, f.nome))))) : null;
+  }
   const tituloLink = (n) => el("a", { class: "titulo-link", href: `#materia/${n.slug}`, onclick: (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
@@ -158,7 +167,7 @@
     const parado = "Ouvir a notícia";
     const b = el("button", { type: "button", class: "botao botao-linha", onclick: () => {
       if (b.textContent !== parado) { calar(); b.textContent = parado; return; }
-      const fala = new SpeechSynthesisUtterance(`${n.titulo_popular}. ${n.resumo_simples} O que muda na sua vida: ${n.o_que_muda_na_sua_vida || ""} ${n.fiscal_cobra ? `O Fiscal do Povo cobra: ${n.fiscal_cobra}` : ""}`);
+      const fala = new SpeechSynthesisUtterance(`${n.titulo_popular}. ${n.resumo_simples} ${paragrafos(n).map((p) => p.replace(/^## (.*)$/, "$1.")).join(" ")} O que muda na sua vida: ${n.o_que_muda_na_sua_vida || ""} ${n.fiscal_cobra ? `O Fiscal do Povo cobra: ${n.fiscal_cobra}` : ""}`);
       fala.lang = "pt-BR";
       const voz = speechSynthesis.getVoices().find((v) => /^pt[-_]BR/i.test(v.lang));
       if (voz) fala.voice = voz;
@@ -178,9 +187,9 @@
       el("button", { type: "button", class: "fechar", "aria-label": "Fechar a notícia", onclick: () => janela.close() }, "×"),
       foto(n, true),
       el("div", { class: "corpo" }, credito(n), etiqueta(n), el("h2", { id: "materia-titulo" }, n.titulo_popular),
-        el("p", { class: "resumo" }, n.resumo_simples), muda(n), cobra(n),
+        el("p", { class: "resumo" }, n.resumo_simples), textoCompleto(n), muda(n), cobra(n),
         el("div", { class: "fonte" }, selo(n), el("div", { class: "acoes" }, botaoFonte(n),
-          el("a", { class: "botao botao-linha", href: zap, target: "_blank", rel: "noopener" }, "Mandar no WhatsApp"), botaoOuvir(n)))));
+          el("a", { class: "botao botao-linha", href: zap, target: "_blank", rel: "noopener" }, "Mandar no WhatsApp"), botaoOuvir(n)), listaDeFontes(n))));
     if (!janela.open) janela.showModal();
     janela.scrollTop = 0;
     document.title = `${n.titulo_popular} | Marco de Araújo`;
@@ -253,7 +262,7 @@
       .filter((n) => n && n.titulo_popular && n.resumo_simples && n.fonte_nome && enderecoSeguro(n.link_original))
       .map((n) => ({
         ...n, slug: criarSlug(n),
-        indice: semAcento([n.titulo_popular, n.resumo_simples, n.o_que_muda_na_sua_vida, n.fiscal_cobra, n.categoria, n.fonte_nome].join(" "))
+        indice: semAcento([n.titulo_popular, n.resumo_simples, ...paragrafos(n), n.o_que_muda_na_sua_vida, n.fiscal_cobra, n.categoria, n.fonte_nome].join(" "))
       }))
       .sort((a, b) => String(b.data).localeCompare(String(a.data)));
   }
