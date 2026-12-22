@@ -36,12 +36,14 @@ ESQUEMA = {
     "type": "object", "additionalProperties": False, "required": ["noticias"],
     "properties": {"noticias": {"type": "array", "items": {
         "type": "object", "additionalProperties": False,
-        "required": ["id_fonte", "titulo_popular", "resumo_simples", "o_que_muda_na_sua_vida", "categoria", "tema"],
+        "required": ["id_fonte", "titulo_popular", "resumo_simples", "o_que_muda_na_sua_vida", "fiscal_cobra",
+                     "categoria", "tema"],
         "properties": {
             "id_fonte": {"type": "string"},
             "titulo_popular": {"type": "string"},
             "resumo_simples": {"type": "string"},
             "o_que_muda_na_sua_vida": {"type": "string"},
+            "fiscal_cobra": {"type": "string"},
             "categoria": {"type": "string", "enum": CATEGORIAS},
             "tema": {"type": "string", "enum": list(TEMAS)},
         }}}},
@@ -106,7 +108,7 @@ def numeros_sem_origem(materia, item):
     """Números que estão na matéria mas não no texto original. Pega valor e data inventados."""
     origem = _numeros(" ".join((item["titulo"], item["texto"], item["fonte_nome"])))
     origem |= set(item["data"].split("-")) | {n.lstrip("0") for n in origem}
-    escrito = " ".join(materia[c] for c in ("titulo_popular", "resumo_simples", "o_que_muda_na_sua_vida"))
+    escrito = " ".join(materia.get(c, "") for c in ("titulo_popular", "resumo_simples", "o_que_muda_na_sua_vida", "fiscal_cobra"))
     soltos = []
     for n in _numeros(escrito):
         curto = n.lstrip("0")
@@ -132,12 +134,15 @@ def problemas(materia, item):
     return lista
 
 
-def para_o_site(materia, item):
+def para_o_site(materia, item, usadas=()):
     """Data, fonte e link vêm da coleta, nunca do Claude. Assim não existe link inventado."""
-    imagem, credito = imagens.escolher(item, materia["tema"])
+    texto = materia["titulo_popular"] + " " + materia["resumo_simples"]
+    imagem, credito = imagens.escolher(item, materia["tema"], texto, usadas)
     pronta = {"titulo_popular": materia["titulo_popular"].strip(), "resumo_simples": materia["resumo_simples"].strip(),
               "o_que_muda_na_sua_vida": materia["o_que_muda_na_sua_vida"].strip(), "categoria": materia["categoria"],
               "data": item["data"], "fonte_nome": item["fonte_nome"], "link_original": item["link"], "url_imagem": imagem}
+    if materia.get("fiscal_cobra", "").strip():
+        pronta["fiscal_cobra"] = materia["fiscal_cobra"].strip()
     if credito:
         pronta["credito_imagem"] = credito
     return pronta
@@ -200,7 +205,10 @@ def principal(teste=False):
             print(f"  ERRO ao falar com o Claude: {type(erro).__name__}: {erro}")
 
     print("3. Imagens")
-    materias = [para_o_site(m, i) for m, i in aprovadas[:MAX_POR_DIA]]
+    materias, usadas = [], [n["url_imagem"] for n in site[:12]]
+    for m, i in aprovadas[:MAX_POR_DIA]:
+        materias.append(para_o_site(m, i, usadas))
+        usadas.append(materias[-1]["url_imagem"])
     if teste:
         print(json.dumps(materias, ensure_ascii=False, indent=2))
         print("Modo teste: nada foi gravado no arquivo de notícias.")

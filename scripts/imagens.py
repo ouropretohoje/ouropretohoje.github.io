@@ -2,12 +2,18 @@
 
 Ordem de tentativa:
   1. Foto oficial da Prefeitura, só se USAR_FOTOS_OFICIAIS=sim (peça autorização antes)
-  2. Foto gratuita do Pexels, só se houver PEXELS_API_KEY
-  3. Capa ilustrada própria, que sempre funciona
+  2. Foto real de Ouro Preto do acervo (fotos_da_cidade.json): primeiro pelo lugar citado, depois pelo tema
+  3. Foto gratuita do Pexels, só se houver PEXELS_API_KEY
+  4. Capa ilustrada própria, que sempre funciona
+
+Para pôr uma foto nova no acervo, salve em public/images/cidade e copie um bloco do fotos_da_cidade.json.
 
 Fotos de jornais nunca são usadas, porque têm dono.
 """
+import json
 import os
+import re
+import unicodedata
 from pathlib import Path
 
 import requests
@@ -16,6 +22,7 @@ from gerar_capa import TEMAS, gerar_todas
 
 PUBLIC = Path(__file__).resolve().parent.parent / "public"
 FOTOS = PUBLIC / "images" / "fotos"
+ACERVO = Path(__file__).with_name("fotos_da_cidade.json")
 LIMITE = 6_000_000
 EXTENSOES = {"image/jpeg": "jpg", "image/png": "png", "image/webp": "webp"}
 
@@ -51,13 +58,43 @@ def _pexels(tema, nome, chave):
     return _salvar(foto["src"]["large"], nome), f"Foto ilustrativa: {foto['photographer']} / Pexels"
 
 
-def escolher(item, tema):
+def _simples(texto):
+    sem = unicodedata.normalize("NFD", texto).encode("ascii", "ignore").decode().lower()
+    return " " + re.sub(r"[^a-z0-9]+", " ", sem).strip() + " "
+
+
+def credito_da_foto(foto):
+    autor = foto["autor"].removeprefix("User:").split(" from ")[0]
+    licenca = "domínio público" if foto["licenca"] == "Public domain" else foto["licenca"]
+    return f"{foto['legenda']}. Foto de arquivo: {autor} / Wikimedia Commons ({licenca})"
+
+
+def _da_cidade(tema, texto, usadas):
+    """Foto do lugar citado na matéria ou, se não houver, do tema. Evita repetir as que já estão na página."""
+    acervo, texto = json.loads(ACERVO.read_text(encoding="utf-8")), _simples(texto)
+    candidatas = [f for f in acervo if any(f" {lugar} " in texto for lugar in f["lugares"])]
+    if not candidatas:
+        # foto de um distrito só serve para matéria que fala dele
+        candidatas = [f for f in acervo if tema in f["temas"] and f["lugares"] in ([], ["praca tiradentes"])]
+    if not candidatas:
+        return None
+    usadas = list(usadas)
+    return min(candidatas, key=lambda f: (usadas.count(f["arquivo"]), tema not in f["temas"]))
+
+
+def escolher(item, tema, texto="", usadas=()):
     """Devolve (url_imagem, credito_imagem). Nunca falha: no pior caso, usa a capa ilustrada."""
     if os.getenv("USAR_FOTOS_OFICIAIS", "").lower() == "sim" and item.get("imagem_original"):
         try:
             return _salvar(item["imagem_original"], item["id"]), "Foto: Prefeitura de Ouro Preto"
         except (requests.RequestException, ValueError, OSError) as erro:
             print(f"  aviso: foto oficial indisponível ({erro})")
+    try:
+        foto = _da_cidade(tema, texto, usadas)
+        if foto:
+            return foto["arquivo"], credito_da_foto(foto)
+    except (OSError, ValueError, KeyError) as erro:
+        print(f"  aviso: acervo de fotos da cidade indisponível ({erro})")
     chave = os.getenv("PEXELS_API_KEY")
     if chave and tema in BUSCA:
         try:

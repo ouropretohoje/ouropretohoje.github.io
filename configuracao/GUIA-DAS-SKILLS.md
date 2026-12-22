@@ -53,8 +53,9 @@ variável `ANTHROPIC_API_KEY` e gasta um pouco de crédito.
 Para cada notícia, nesta ordem:
 
 1. foto da Prefeitura, só se você ligar `USAR_FOTOS_OFICIAIS` e tiver autorização;
-2. foto gratuita do Pexels, só se houver `PEXELS_API_KEY` (chave grátis em https://www.pexels.com/api/);
-3. capa ilustrada do próprio site, que funciona sempre.
+2. foto real de Ouro Preto do acervo do site, pelo lugar citado ou pelo assunto;
+3. foto gratuita do Pexels, só se houver `PEXELS_API_KEY` (chave grátis em https://www.pexels.com/api/);
+4. capa ilustrada do próprio site, que funciona sempre.
 
 Fotos de jornais nunca são copiadas. Foto de banco aparece com o aviso "Foto ilustrativa".
 

@@ -1,0 +1,320 @@
+[
+  {
+    "arquivo": "images/cidade/cachoeira-do-campo-rio.webp",
+    "legenda": "Rio Maracujá, em Cachoeira do Campo",
+    "autor": "GMVR92",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Ponte_hist%C3%B3rica_sobre_o_rio_Maracuj%C3%A1_na_fazendo_do_Col%C3%A9gio_Dom_Bosco.jpg",
+    "lugares": [
+      "cachoeira do campo",
+      "rio maracuja"
+    ],
+    "temas": [
+      "agua"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/cachoeira-do-campo-matriz.webp",
+    "legenda": "Matriz de Nazaré, em Cachoeira do Campo",
+    "autor": "Ana Pismel",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Igreja_Matriz_de_Nossa_Senhora_de_Nazar%C3%A9_-_Cachoeira_do_Campo_(26277611110).jpg",
+    "lugares": [
+      "cachoeira do campo"
+    ],
+    "temas": []
+  },
+  {
+    "arquivo": "images/cidade/glaura.webp",
+    "legenda": "Muro de pedra em Glaura",
+    "autor": "Glauco Umbelino from Diamantina, Brasil",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Muralha_em_Glaura-MG_-_HDR_(2314896384).jpg",
+    "lugares": [
+      "glaura",
+      "soares"
+    ],
+    "temas": []
+  },
+  {
+    "arquivo": "images/cidade/antonio-pereira-rua.webp",
+    "legenda": "Rua principal de Antônio Pereira",
+    "autor": "HVL",
+    "licenca": "CC BY 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Rua_principal_do_distrito_de_Ant%C3%B4nio_Pereira,_Ouro_Preto_MG.JPG",
+    "lugares": [
+      "antonio pereira"
+    ],
+    "temas": []
+  },
+  {
+    "arquivo": "images/cidade/lavras-novas-rua.webp",
+    "legenda": "Rua Nossa Senhora dos Prazeres, em Lavras Novas",
+    "autor": "Josue Marinho",
+    "licenca": "CC BY 3.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/3.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Lavras_Novas,_Ouro_Preto_MG_Brasil_-_Rua_N._S._dos_Prazeres_-_panoramio.jpg",
+    "lugares": [
+      "lavras novas"
+    ],
+    "temas": [
+      "obras",
+      "chuva"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/lavras-novas-casa.webp",
+    "legenda": "Casa em Lavras Novas",
+    "autor": "Otávio Nogueira from Fortaleza, BR",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Lavras_Novas-5_(54074419973).jpg",
+    "lugares": [
+      "lavras novas"
+    ],
+    "temas": []
+  },
+  {
+    "arquivo": "images/cidade/sao-bartolomeu-rio.webp",
+    "legenda": "Rio das Velhas, em São Bartolomeu",
+    "autor": "GMVR92",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Rio_das_Velhas_pr%C3%B3ximo_a_sua_nascente_no_distrito_de_S%C3%A3o_Bartolomeu_em_Ouro_Preto,_Minas_Gerais.jpg",
+    "lugares": [
+      "sao bartolomeu",
+      "rio das velhas"
+    ],
+    "temas": [
+      "meioambiente"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/morro-da-forca.webp",
+    "legenda": "Vista do Centro Histórico a partir do Morro da Forca",
+    "autor": "upslon from Belo Horizonte, Brasil",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:ALTA_20220626_101151_DSC4340_(52180308831).jpg",
+    "lugares": [
+      "morro da forca",
+      "xavier da veiga"
+    ],
+    "temas": [
+      "encosta"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/praca-tiradentes.webp",
+    "legenda": "Praça Tiradentes, com o Pico do Itacolomi ao fundo",
+    "autor": "Boaventuravinicius",
+    "licenca": "CC BY 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Ouro_Preto_em_meados_de_2025.jpg",
+    "lugares": [
+      "praca tiradentes"
+    ],
+    "temas": [
+      "camara",
+      "praca",
+      "geral"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/praca-tiradentes-noite.webp",
+    "legenda": "Praça Tiradentes à noite",
+    "autor": "MTur Destinos",
+    "licenca": "Public domain",
+    "licenca_link": "",
+    "origem": "https://commons.wikimedia.org/wiki/File:PedroVilela_Pra%C3%A7a_Tiradentes_Ouro_Preto_MG_(40865968581).jpg",
+    "lugares": [
+      "praca tiradentes"
+    ],
+    "temas": [
+      "seguranca",
+      "cultura"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/praca-museu.webp",
+    "legenda": "Monumento a Tiradentes e Museu da Inconfidência",
+    "autor": "MTur Destinos",
+    "licenca": "Public domain",
+    "licenca_link": "",
+    "origem": "https://commons.wikimedia.org/wiki/File:PedroVilela_Museu_da_Inconfid%C3%AAncia_Ouro_Preto_MG_(40157510854).jpg",
+    "lugares": [],
+    "temas": [
+      "camara",
+      "cultura",
+      "documento"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/onibus-praca.webp",
+    "legenda": "Ônibus no Centro de Ouro Preto",
+    "autor": "Rafael Delazari from Belo Horizonte, Brazil",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Transcotta_-_215_-_Flickr_-_Rafael_Delazari.jpg",
+    "lugares": [],
+    "temas": [
+      "transito"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/onibus-bairro.webp",
+    "legenda": "Ônibus em Ouro Preto",
+    "autor": "Rafael Delazari from Belo Horizonte, Brazil",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Transcotta_-_6021_-_Flickr_-_Rafael_Delazari.jpg",
+    "lugares": [],
+    "temas": [
+      "transito"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/campo-aereo.webp",
+    "legenda": "Complexo Esportivo José Ovídio Fortes, visto do alto",
+    "autor": "User:Rkieferbaum",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:WPGT_20260303_Ouro_Preto_Per%C3%ADmetro_tombado_do_Centro_Hist%C3%B3rico_0459.jpg",
+    "lugares": [],
+    "temas": [
+      "esporte"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/chafariz-do-pilar.webp",
+    "legenda": "Chafariz do Pilar",
+    "autor": "Adelano Lázaro",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Chafariz_do_Pilar,_Ouro_Preto,_Minas_Gerais,_Brasil.JPG",
+    "lugares": [],
+    "temas": [
+      "agua"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/morros.webp",
+    "legenda": "Casas nos morros de Ouro Preto",
+    "autor": "enioprado",
+    "licenca": "CC BY-SA 3.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/3.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:A_Cidade_sobe_o_morro_-_panoramio.jpg",
+    "lugares": [],
+    "temas": [
+      "encosta",
+      "chuva"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/telhados.webp",
+    "legenda": "Casas de Ouro Preto",
+    "autor": "upslon from Belo Horizonte, Brasil",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:ALTA_20220626_101232_DSC4344_(52180307801).jpg",
+    "lugares": [],
+    "temas": [
+      "dinheiro",
+      "geral"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/casas-do-alto.webp",
+    "legenda": "Rua Santa Efigênia, vista do alto",
+    "autor": "User:Rkieferbaum",
+    "licenca": "CC BY-SA 4.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/4.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Rua_Santa_Efig%C3%AAnia_(Ouro_Preto),_vista_a%C3%A9rea.jpg",
+    "lugares": [
+      "santa efigenia"
+    ],
+    "temas": [
+      "dinheiro",
+      "obras"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/casario.webp",
+    "legenda": "Casario do Centro Histórico",
+    "autor": "upslon from Belo Horizonte, Brasil",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:ALTA_20220626_103432_DSC4363_(52180791125).jpg",
+    "lugares": [],
+    "temas": [
+      "dinheiro",
+      "documento",
+      "geral"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/vista-da-cidade.webp",
+    "legenda": "Vista do Centro Histórico",
+    "autor": "Leandro Neumann Ciuffo from Rio de Janeiro, Brazil",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Historical_Centre.jpg",
+    "lugares": [],
+    "temas": [
+      "documento",
+      "geral",
+      "dinheiro"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/rua-a-noite.webp",
+    "legenda": "Rua do Centro à noite",
+    "autor": "enioprado",
+    "licenca": "CC BY-SA 3.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/3.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Ouro_Preto_%C3%A0_noite_-_panoramio.jpg",
+    "lugares": [],
+    "temas": [
+      "seguranca",
+      "natal"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/ufop.webp",
+    "legenda": "Escola de Minas, no campus da UFOP",
+    "autor": "Criscolo",
+    "licenca": "CC BY-SA 3.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/3.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:Novo_edif%C3%ADcio_da_Escola_de_Minas.JPG",
+    "lugares": [
+      "ufop"
+    ],
+    "temas": [
+      "educacao"
+    ]
+  },
+  {
+    "arquivo": "images/cidade/entardecer.webp",
+    "legenda": "Entardecer em Ouro Preto",
+    "autor": "enioprado",
+    "licenca": "CC BY-SA 3.0",
+    "licenca_link": "https://creativecommons.org/licenses/by-sa/3.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:O_entardecer_deixa_a_cidade_dourada_-_panoramio.jpg",
+    "lugares": [],
+    "temas": []
+  },
+  {
+    "arquivo": "images/cidade/faixa.webp",
+    "legenda": "Casario de Ouro Preto",
+    "autor": "upslon from Belo Horizonte, Brasil",
+    "licenca": "CC BY 2.0",
+    "licenca_link": "https://creativecommons.org/licenses/by/2.0",
+    "origem": "https://commons.wikimedia.org/wiki/File:ALTA_20220626_104954_DSC4366_(52179278502).jpg",
+    "lugares": [],
+    "temas": []
+  }
+]

@@ -26,7 +26,7 @@ ouro-preto-hoje/
 │   ├── imagens.py                 escolhe a imagem
 │   ├── gerar_capa.py              desenha as capas ilustradas
 │   ├── coletar.py                 só busca os textos, sem inteligência artificial
-│   └── instrucoes_do_jornalista.md   como o robô deve escrever (pode editar)
+│   └── instrucoes_do_jornalista.md   linha editorial e como o robô deve escrever (pode editar)
 ├── dados/                         memória do robô e notícias seguradas para revisão
 ├── configuracao/                  arquivo opcional para o aplicativo do Claude
 └── .github/workflows/             atualização das 7h e publicação
@@ -62,7 +62,7 @@ Opcionais, na mesma tela:
 
 | Nome | Onde | Para que serve |
 |---|---|---|
-| `PEXELS_API_KEY` | Secrets | Usa fotos gratuitas do Pexels no lugar das ilustrações |
+| `PEXELS_API_KEY` | Secrets | Usa fotos gratuitas do Pexels quando não há foto da cidade para o assunto |
 | `MODELO_CLAUDE` | Variables | Troca o modelo. Padrão: `claude-sonnet-5-6`. Mais barato: `claude-haiku-5-5` |
 | `USAR_FOTOS_OFICIAIS` | Variables | `sim` para usar fotos da Prefeitura. Peça autorização por escrito antes |
 
@@ -95,4 +95,6 @@ Edite `public/noticias_ouro_preto.json`. Cada notícia tem este formato:
 
 - A categoria tem que ser uma destas: `Prefeitura e Obras`, `Câmara e Leis`, `Diário Oficial Resumido`, `Acontece na Cidade`.
 - A data é ano-mês-dia. Notícia sem fonte ou sem link não aparece no site.
-- Existe um campo opcional, `credito_imagem`, para escrever de quem é a foto.
+- `fiscal_cobra` (opcional) é o quadro azul com a sua cobrança à gestão. É opinião, e fica separado dos fatos.
+- `credito_imagem` (opcional) diz o que a foto mostra e de quem ela é. As fotos da cidade precisam desse crédito: é a condição da licença.
+- As fotos da cidade ficam em `public/images/cidade`, e a lista delas em `scripts/fotos_da_cidade.json`.

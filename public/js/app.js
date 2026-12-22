@@ -55,6 +55,9 @@
 
   /* ---------- pedaços da página ---------- */
 
+  const cobra = (n) => (n.fiscal_cobra
+    ? el("div", { class: "cobra" }, el("b", {}, "O Fiscal do Povo cobra"), n.fiscal_cobra) : null);
+
   function foto(n, urgente) {
     const img = el("img", {
       src: imagemSegura(n.url_imagem), alt: "", width: 1200, height: 675,
@@ -91,7 +94,7 @@
 
   function cartao(n) {
     return el("article", { class: "cartao" }, foto(n), credito(n), etiqueta(n), el("h3", {}, tituloLink(n)),
-      el("p", {}, n.resumo_simples), muda(n), el("div", { class: "pe" }, selo(n), el("div", { class: "acoes" }, botaoFonte(n))));
+      el("p", {}, n.resumo_simples), muda(n), cobra(n), el("div", { class: "pe" }, selo(n), el("div", { class: "acoes" }, botaoFonte(n))));
   }
 
   function desenharDestaque(n) {
@@ -100,7 +103,7 @@
     if (!n) return area.replaceChildren();
     area.replaceChildren(el("article", {},
       el("div", { class: "conteudo" }, etiqueta(n), el("h2", {}, tituloLink(n)), el("p", { class: "resumo" }, n.resumo_simples),
-        muda(n), selo(n), el("div", { class: "acoes" }, botaoFonte(n))),
+        muda(n), cobra(n), selo(n), el("div", { class: "acoes" }, botaoFonte(n)), credito(n)),
       foto(n, true)));
   }
 
@@ -157,7 +160,7 @@
     const parado = "Ouvir a notícia";
     const b = el("button", { type: "button", class: "botao botao-linha", onclick: () => {
       if (b.textContent !== parado) { calar(); b.textContent = parado; return; }
-      const fala = new SpeechSynthesisUtterance(`${n.titulo_popular}. ${n.resumo_simples} O que muda na sua vida: ${n.o_que_muda_na_sua_vida || ""}`);
+      const fala = new SpeechSynthesisUtterance(`${n.titulo_popular}. ${n.resumo_simples} O que muda na sua vida: ${n.o_que_muda_na_sua_vida || ""} ${n.fiscal_cobra ? `O Fiscal do Povo cobra: ${n.fiscal_cobra}` : ""}`);
       fala.lang = "pt-BR";
       const voz = speechSynthesis.getVoices().find((v) => /^pt[-_]BR/i.test(v.lang));
       if (voz) fala.voice = voz;
@@ -176,8 +179,8 @@
     janela.replaceChildren(
       el("button", { type: "button", class: "fechar", "aria-label": "Fechar a notícia", onclick: () => janela.close() }, "×"),
       foto(n, true),
-      el("div", { class: "corpo" }, etiqueta(n), el("h2", { id: "materia-titulo" }, n.titulo_popular),
-        el("p", { class: "resumo" }, n.resumo_simples), muda(n), credito(n),
+      el("div", { class: "corpo" }, credito(n), etiqueta(n), el("h2", { id: "materia-titulo" }, n.titulo_popular),
+        el("p", { class: "resumo" }, n.resumo_simples), muda(n), cobra(n),
         el("div", { class: "fonte" }, selo(n), el("div", { class: "acoes" }, botaoFonte(n),
           el("a", { class: "botao botao-linha", href: zap, target: "_blank", rel: "noopener" }, "Mandar no WhatsApp"), botaoOuvir(n)))));
     if (!janela.open) janela.showModal();
@@ -254,7 +257,7 @@
       .filter((n) => n && n.titulo_popular && n.resumo_simples && n.fonte_nome && enderecoSeguro(n.link_original))
       .map((n) => ({
         ...n, slug: criarSlug(n),
-        indice: semAcento([n.titulo_popular, n.resumo_simples, n.o_que_muda_na_sua_vida, n.categoria, n.fonte_nome].join(" "))
+        indice: semAcento([n.titulo_popular, n.resumo_simples, n.o_que_muda_na_sua_vida, n.fiscal_cobra, n.categoria, n.fonte_nome].join(" "))
       }))
       .sort((a, b) => String(b.data).localeCompare(String(a.data)));
   }

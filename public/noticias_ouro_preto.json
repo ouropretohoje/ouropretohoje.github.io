@@ -1,78 +1,116 @@
 [
   {
+    "titulo_popular": "Prefeitura diz que cobra a Saneouro, mas assinou acordo que suspendeu punições",
+    "resumo_simples": "Com a falta de água em Cachoeira do Campo, Glaura e Santo Antônio do Leite, a Prefeitura publicou nota dizendo que fiscaliza o contrato e cobra soluções. A nota não conta que, em 2023, a própria Prefeitura assinou uma mudança no contrato. Ela suspendeu as metas e as punições à empresa até o fim de um Plano de Ação. A agência que regula o serviço escreveu, na época, que não era aconselhável suspender tudo de uma vez.",
+    "o_que_muda_na_sua_vida": "Segundo a reportagem, enquanto esse plano estiver valendo, a empresa pode descumprir metas sem ser punida. A Saneouro culpa as chuvas dos últimos três meses e não deu previsão para a água voltar ao normal.",
+    "fiscal_cobra": "Como a Prefeitura cobra a empresa, se aceitou suspender as punições? O Plano de Ação ainda está valendo? Alguma multa foi aplicada desde 2023? O morador merece essas respostas.",
+    "categoria": "Prefeitura e Obras",
+    "data": "2026-12-22",
+    "fonte_nome": "Mais Minas",
+    "link_original": "https://maisminas.com.br/noticias-de-ouro-preto/prefeitura-de-ouro-preto-publica-nota-dizendo-fiscalizar-a-saneouro-mas-omite-que-suspendeu-punicoes-a-empresa-em-2023/",
+    "url_imagem": "images/cidade/cachoeira-do-campo-rio.webp",
+    "credito_imagem": "Rio Maracujá, em Cachoeira do Campo. Foto de arquivo: GMVR92 / Wikimedia Commons (CC BY-SA 4.0)"
+  },
+  {
     "titulo_popular": "Moradores de Cachoeira do Campo fecham a BR-356 por falta de água",
     "resumo_simples": "Moradores da Vila do Cruzeiro e do São José fizeram um protesto na manhã desta terça (22) e pararam o trânsito na rodovia. Eles dizem que o problema já dura mais de 20 dias. A Saneouro diz que a chuva suja demais a água do rio e obriga a parar o tratamento. A Prefeitura diz que está cobrando a empresa.",
     "o_que_muda_na_sua_vida": "Se for passar por Cachoeira do Campo, confira antes se a pista já foi liberada. A Saneouro informa que está mandando caminhões-pipa enquanto limpa o ponto de captação. Nem a empresa nem a Prefeitura deram prazo para a água voltar ao normal.",
+    "fiscal_cobra": "Quem fica sem água não pode esperar “acompanhamento”. Qual é o prazo para a água voltar? O que a Prefeitura vai fazer se a Saneouro não cumprir?",
     "categoria": "Acontece na Cidade",
     "data": "2026-12-22",
     "fonte_nome": "Jornal Voz Ativa",
     "link_original": "https://jornalvozativa.com/urgente/falta-de-agua-leva-moradores-a-bloquear-a-br-356-em-cachoeira-do-campo-em-ouro-preto/",
-    "url_imagem": "images/capas/agua.svg"
+    "url_imagem": "images/cidade/cachoeira-do-campo-matriz.webp",
+    "credito_imagem": "Matriz de Nazaré, em Cachoeira do Campo. Foto de arquivo: Ana Pismel / Wikimedia Commons (CC BY 2.0)"
+  },
+  {
+    "titulo_popular": "Água pode mais que dobrar de preço em janeiro para quem gasta pouco",
+    "resumo_simples": "A ajuda que a Prefeitura paga para baixar a conta de água termina em 31 de dezembro. Com isso e mais um reajuste de 6,17%, o metro cúbico da primeira faixa pode passar de R$ 1,92 para R$ 3,91.",
+    "o_que_muda_na_sua_vida": "A primeira faixa é a das casas que usam até 10 mil litros de água por mês. Confira a conta de janeiro. O telefone da Saneouro é 0800 002 1741.",
+    "fiscal_cobra": "Vai faltar água e a conta ainda vai subir? A Prefeitura precisa dizer por que a ajuda acaba e o que vai fazer pelas famílias que gastam pouco e ganham pouco.",
+    "categoria": "Acontece na Cidade",
+    "data": "2026-12-22",
+    "fonte_nome": "Mais Minas",
+    "link_original": "https://maisminas.com.br/noticias-de-ouro-preto/prefeitura-de-ouro-preto-reajusta-o-iptu-em-489-para-2027/",
+    "url_imagem": "images/cidade/telhados.webp",
+    "credito_imagem": "Casas de Ouro Preto. Foto de arquivo: upslon / Wikimedia Commons (CC BY 2.0)"
   },
   {
     "titulo_popular": "Lojas de Ouro Preto ficam abertas até as 21h, com mais guardas nas ruas",
     "resumo_simples": "A Guarda Municipal e a Polícia Militar começaram a Operação Natalina na sexta-feira (18). O patrulhamento a pé foi reforçado no Centro Histórico e nos bairros Bauxita, Barra e Alto da Cruz, e continua até a primeira semana de janeiro.",
-    "o_que_muda_na_sua_vida": "A recomendação é que o comércio abra até as 21h de segunda (21) a quarta (23) e até as 18h na véspera de Natal. No dia 25 as lojas não abrem. Cada loja pode ter horário próprio, então confirme antes de sair.",
+    "o_que_muda_na_sua_vida": "A recomendação é que o comércio abra até as 21h de segunda (21) a quarta (23) e até as 18h na véspera de Natal. No dia 25 as lojas não abrem. A notícia não informa quantos guardas a mais estão nas ruas.",
     "categoria": "Acontece na Cidade",
     "data": "2026-12-21",
     "fonte_nome": "Prefeitura de Ouro Preto",
     "link_original": "https://www.ouropreto.mg.gov.br/noticia/6000",
-    "url_imagem": "images/capas/natal.svg"
+    "url_imagem": "images/cidade/rua-a-noite.webp",
+    "credito_imagem": "Rua do Centro à noite. Foto de arquivo: enioprado / Wikimedia Commons (CC BY-SA 3.0)"
   },
   {
-    "titulo_popular": "Escolhida a empresa que vai construir a Delegacia da Mulher na Bauxita",
+    "titulo_popular": "Delegacia da Mulher já tem empresa escolhida, mas falta dizer quando abre",
     "resumo_simples": "A Prefeitura confirmou a empresa que venceu a disputa para construir a Delegacia da Mulher. A vencedora é a Empresa de Engenharia e Comércio Ltda, que ofereceu o menor preço: R$ 1.750.000. O prédio vai ficar na Avenida Juscelino Kubitschek, nº 71.",
     "o_que_muda_na_sua_vida": "Mulheres que precisam denunciar violência vão ter um lugar próprio de atendimento na cidade. A publicação não informa quando a obra começa nem quando fica pronta. Em caso de emergência, ligue 190. Para orientação e denúncia, ligue 180.",
+    "fiscal_cobra": "Mulher que sofre violência precisa de data, e não só de anúncio. Quando a obra começa? Quando a delegacia abre as portas?",
     "categoria": "Diário Oficial Resumido",
     "data": "2026-12-21",
     "fonte_nome": "Diário Oficial de Ouro Preto, edição 4051",
     "link_original": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4080",
-    "url_imagem": "images/capas/documento.svg"
+    "url_imagem": "images/cidade/praca-museu.webp",
+    "credito_imagem": "Monumento a Tiradentes e Museu da Inconfidência. Foto de arquivo: MTur Destinos / Wikimedia Commons (domínio público)"
   },
   {
-    "titulo_popular": "Antônio Pereira vai ganhar espaço para festas, caminhada e bicicleta",
-    "resumo_simples": "O calçamento do Espaço Multiuso da Lapa está quase pronto. Depois vêm a pista de caminhada e a ciclovia. O lugar tem quase 5 mil metros quadrados e terá luz de LED, câmeras de segurança e área coberta para as barracas das festas. A obra é da Prefeitura em parceria com a Vale.",
-    "o_que_muda_na_sua_vida": "Quem mora em Antônio Pereira vai ter um lugar para se exercitar e se encontrar o ano todo, e não só em dia de festa. A notícia não informa a data de entrega.",
+    "titulo_popular": "Espaço de lazer em Antônio Pereira avança, mas Prefeitura não diz quando entrega",
+    "resumo_simples": "O calçamento do Espaço Multiuso da Lapa está quase pronto. Ainda faltam a pista de caminhada e a ciclovia. O lugar tem quase 5 mil metros quadrados e deve ter luz de LED, câmeras e área coberta para as barracas das festas. A Prefeitura faz a obra em parceria com a Vale, como medida compensatória.",
+    "o_que_muda_na_sua_vida": "Quem mora em Antônio Pereira vai ter um lugar para se exercitar e se encontrar o ano todo. A notícia da Prefeitura não informa o custo nem a data de entrega.",
+    "fiscal_cobra": "A obra é uma compensação feita em parceria com a Vale. Quanto custa, quem paga cada parte e quando fica pronta? Quem mora em Antônio Pereira tem direito de saber.",
     "categoria": "Prefeitura e Obras",
     "data": "2026-12-21",
     "fonte_nome": "Prefeitura de Ouro Preto",
     "link_original": "https://www.ouropreto.mg.gov.br/noticia/6003",
-    "url_imagem": "images/capas/praca.svg"
+    "url_imagem": "images/cidade/antonio-pereira-rua.webp",
+    "credito_imagem": "Rua principal de Antônio Pereira. Foto de arquivo: HVL / Wikimedia Commons (CC BY 4.0)"
   },
   {
-    "titulo_popular": "Rua do Chá, em Lavras Novas, recebe nova rede para a água da chuva",
+    "titulo_popular": "Rua do Chá, em Lavras Novas, ainda está em obra em pleno período de chuva",
     "resumo_simples": "A Prefeitura está colocando 40 metros de tubos embaixo da Rua do Chá e trocando as bocas de lobo. A nova rede vai recolher a água da chuva e levá-la para longe da rua.",
-    "o_que_muda_na_sua_vida": "A ideia é que a água pare de se acumular na rua quando chove forte e que o calçamento dure mais. Se você passa por ali, fique atento, porque há obra no local.",
+    "o_que_muda_na_sua_vida": "A ideia é que a água pare de se acumular na rua quando chove forte. A notícia da Prefeitura não informa o custo nem quando a obra acaba. Se você passa por ali, fique atento.",
+    "fiscal_cobra": "Obra para a água da chuva tem que ficar pronta antes da chuva. Quando esta começou? Quanto custa e quando termina?",
     "categoria": "Prefeitura e Obras",
     "data": "2026-12-21",
     "fonte_nome": "Prefeitura de Ouro Preto",
     "link_original": "https://www.ouropreto.mg.gov.br/noticia/6002",
-    "url_imagem": "images/capas/obras.svg"
+    "url_imagem": "images/cidade/lavras-novas-rua.webp",
+    "credito_imagem": "Rua Nossa Senhora dos Prazeres, em Lavras Novas. Foto de arquivo: Josue Marinho / Wikimedia Commons (CC BY 3.0)"
   },
   {
-    "titulo_popular": "Bocas de lobo são limpas na Vila dos Engenheiros antes das chuvas fortes",
-    "resumo_simples": "Equipes da Prefeitura estão tirando terra e lixo das bocas de lobo da Vila dos Engenheiros. O mesmo trabalho já passou por Saramenha, Bauxita e Volta do Vento.",
-    "o_que_muda_na_sua_vida": "Com o caminho livre para a água, diminui o risco de a rua alagar. Você ajuda quando não joga lixo na rua, porque é ele que entope a passagem da água.",
+    "titulo_popular": "Limpeza das bocas de lobo chega à Vila dos Engenheiros já no período de chuva",
+    "resumo_simples": "Equipes da Prefeitura estão tirando terra e lixo das bocas de lobo da Vila dos Engenheiros. O trabalho já passou por Saramenha, Bauxita e Volta do Vento. A Prefeitura diz que o serviço é feito regularmente em várias regiões.",
+    "o_que_muda_na_sua_vida": "Com o caminho livre para a água, diminui o risco de a rua alagar. A notícia não diz quais são os próximos bairros. Se a boca de lobo da sua rua está entupida, peça a limpeza à Secretaria de Obras.",
+    "fiscal_cobra": "Limpar é obrigação, e o certo é limpar antes de a chuva chegar. Qual é o calendário dos outros bairros e dos distritos?",
     "categoria": "Prefeitura e Obras",
     "data": "2026-12-21",
     "fonte_nome": "Prefeitura de Ouro Preto",
     "link_original": "https://www.ouropreto.mg.gov.br/noticia/6001",
-    "url_imagem": "images/capas/chuva.svg"
+    "url_imagem": "images/cidade/morros.webp",
+    "credito_imagem": "Casas nos morros de Ouro Preto. Foto de arquivo: enioprado / Wikimedia Commons (CC BY-SA 3.0)"
   },
   {
-    "titulo_popular": "Bica de Glaura está reformada e com mais água",
-    "resumo_simples": "A reforma da Bica de Glaura terminou. A Prefeitura consertou trincas, telhado e piso, pintou tudo e fez uma pequena barreira no córrego, cerca de 30 metros acima, para a água chegar com mais força. O dinheiro veio de uma emenda do vereador Vantuir.",
-    "o_que_muda_na_sua_vida": "Moradores e visitantes de Glaura voltam a ter a bica em bom estado. A obra está pronta, mas a data da inauguração ainda não foi marcada.",
+    "titulo_popular": "Bica de Glaura está pronta, enquanto distrito sofre com falta de água nas casas",
+    "resumo_simples": "A Prefeitura terminou a reforma da Bica de Glaura, com conserto de trincas, telhado e piso, e melhorou a chegada da água do córrego. O dinheiro veio de uma emenda do vereador Vantuir.",
+    "o_que_muda_na_sua_vida": "Moradores e visitantes voltam a ter a bica em bom estado. A inauguração ainda não tem data. Glaura também está entre os lugares com problema no abastecimento de água, como mostram as outras notícias desta página.",
+    "fiscal_cobra": "A bica está pronta. Quanto custou a reforma? E, com a bica recuperada, quando a água volta a ser regular nas torneiras de Glaura?",
     "categoria": "Prefeitura e Obras",
     "data": "2026-12-21",
     "fonte_nome": "Prefeitura de Ouro Preto",
     "link_original": "https://www.ouropreto.mg.gov.br/noticia/5999",
-    "url_imagem": "images/capas/agua.svg"
+    "url_imagem": "images/cidade/glaura.webp",
+    "credito_imagem": "Muro de pedra em Glaura. Foto de arquivo: Glauco Umbelino / Wikimedia Commons (CC BY 2.0)"
   },
   {
     "titulo_popular": "Antiga escola em Glaura vai virar casa dos produtores de café especial",
     "resumo_simples": "Uma nova lei permite que a Prefeitura empreste, de graça e por até 15 anos, o prédio da antiga Escola Domingos Fleury da Rocha, na comunidade de Soares. Quem vai usar é a Associação de Produtores de Cafés Especiais dos Inconfidentes.",
     "o_que_muda_na_sua_vida": "O prédio deve receber cursos para produtores rurais e atividades de turismo e gastronomia abertas à comunidade. A lei obriga a associação a cuidar do imóvel, e a Secretaria de Agropecuária tem que fiscalizar.",
+    "fiscal_cobra": "O prédio é público. A Prefeitura precisa mostrar todo ano como ele está sendo usado e o que a comunidade ganhou com isso.",
     "categoria": "Diário Oficial Resumido",
     "data": "2026-12-21",
     "fonte_nome": "Diário Oficial de Ouro Preto, edição 4051",
@@ -87,27 +125,32 @@
     "data": "2026-12-18",
     "fonte_nome": "Câmara Municipal de Ouro Preto",
     "link_original": "https://cmop.mg.gov.br/23124-2/",
-    "url_imagem": "images/capas/camara.svg"
+    "url_imagem": "images/cidade/praca-tiradentes.webp",
+    "credito_imagem": "Praça Tiradentes, com o Pico do Itacolomi ao fundo. Foto de arquivo: Boaventuravinicius / Wikimedia Commons (CC BY 4.0)"
   },
   {
-    "titulo_popular": "Prefeitura ganha mais liberdade para remanejar o dinheiro de 2026",
+    "titulo_popular": "Prefeitura pode reforçar gastos em até 35% do orçamento sem pedir nova lei",
     "resumo_simples": "Uma nova lei deixa a Prefeitura reforçar gastos previstos no orçamento de 2026 até o limite de 35% do total planejado para o ano. O pedido foi do prefeito. Na segunda votação, a Câmara aprovou por nove votos a um.",
     "o_que_muda_na_sua_vida": "Dentro desse limite, a Prefeitura não precisa pedir uma nova lei a cada mudança. Isso pode agilizar pagamentos e serviços, e torna mais importante acompanhar para onde o dinheiro está indo.",
+    "fiscal_cobra": "Mais liberdade para gastar exige mais explicação. A Prefeitura vai publicar, em linguagem simples, de onde tirou e para onde mandou cada valor?",
     "categoria": "Diário Oficial Resumido",
     "data": "2026-12-18",
     "fonte_nome": "Diário Oficial de Ouro Preto, edição 4050",
     "link_original": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4079",
-    "url_imagem": "images/capas/dinheiro.svg"
+    "url_imagem": "images/cidade/casario.webp",
+    "credito_imagem": "Casario do Centro Histórico. Foto de arquivo: upslon / Wikimedia Commons (CC BY 2.0)"
   },
   {
-    "titulo_popular": "Tabela que define o IPTU sobe 4,89% para 2027",
+    "titulo_popular": "IPTU de 2027 vai ficar mais caro: tabela da Prefeitura sobe 4,89%",
     "resumo_simples": "A Prefeitura aumentou em 4,89% os valores da tabela usada para calcular o IPTU de 2027. O aumento segue a inflação dos últimos 12 meses, medida pelo INPC.",
     "o_que_muda_na_sua_vida": "Quem tem casa, loja ou terreno deve pagar um IPTU maior em 2027. A taxa de coleta de lixo vem junto na mesma cobrança. A publicação não informa as datas de pagamento nem se haverá desconto.",
+    "fiscal_cobra": "O carnê sobe. E o serviço, melhora? A Prefeitura precisa avisar já as datas e o desconto, para a família se planejar.",
     "categoria": "Diário Oficial Resumido",
     "data": "2026-12-17",
     "fonte_nome": "Diário Oficial de Ouro Preto, edição 4049",
     "link_original": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4078",
-    "url_imagem": "images/capas/dinheiro.svg"
+    "url_imagem": "images/cidade/vista-da-cidade.webp",
+    "credito_imagem": "Vista do Centro Histórico. Foto de arquivo: Leandro Neumann Ciuffo / Wikimedia Commons (CC BY 2.0)"
   },
   {
     "titulo_popular": "Titão é eleito presidente da Câmara para 2027 e 2028",
@@ -117,17 +160,20 @@
     "data": "2026-12-16",
     "fonte_nome": "Câmara Municipal de Ouro Preto",
     "link_original": "https://cmop.mg.gov.br/titao-e-eleito-o-proximo-presidente-da-camara-municipal-de-ouro-preto-para-legislatura-2027-2028/",
-    "url_imagem": "images/capas/camara.svg"
+    "url_imagem": "images/cidade/praca-tiradentes.webp",
+    "credito_imagem": "Praça Tiradentes, com o Pico do Itacolomi ao fundo. Foto de arquivo: Boaventuravinicius / Wikimedia Commons (CC BY 4.0)"
   },
   {
-    "titulo_popular": "Morro da Forca: obra para segurar a encosta deve começar até abril de 2027",
+    "titulo_popular": "Morro da Forca: obra na encosta só deve começar entre março e abril de 2027",
     "resumo_simples": "O Governo de Minas autorizou o início dos trabalhos no Morro da Forca. Primeiro vêm quatro meses de preparação. A obra em si deve começar entre março e abril de 2027, na Rua Xavier da Veiga. A empresa AG3M foi contratada por R$ 26,6 milhões, e o contrato vai até janeiro de 2029.",
     "o_que_muda_na_sua_vida": "A obra promete deixar a encosta firme e melhorar a passagem de carros e pedestres no Centro Histórico. Até lá, respeite as áreas interditadas, principalmente em dias de chuva.",
+    "fiscal_cobra": "A obra é do Estado, mas o morador é da cidade. A Prefeitura precisa explicar como vai cuidar de quem mora e passa por ali em mais um período de chuva sem a obra.",
     "categoria": "Prefeitura e Obras",
     "data": "2026-12-15",
     "fonte_nome": "Prefeitura de Ouro Preto",
     "link_original": "https://www.ouropreto.mg.gov.br/noticia/5989",
-    "url_imagem": "images/capas/encosta.svg"
+    "url_imagem": "images/cidade/morro-da-forca.webp",
+    "credito_imagem": "Vista do Centro Histórico a partir do Morro da Forca. Foto de arquivo: upslon / Wikimedia Commons (CC BY 2.0)"
   },
   {
     "titulo_popular": "Lar São Vicente de Paulo vai receber R$ 30 mil da Prefeitura",
@@ -140,14 +186,16 @@
     "url_imagem": "images/capas/acolhimento.svg"
   },
   {
-    "titulo_popular": "Câmara chama a população para falar do orçamento de 2027",
+    "titulo_popular": "Orçamento de 2027 já está na terceira versão e foi tema de reunião na Câmara",
     "resumo_simples": "A Câmara marcou para quinta-feira (17), às 18h, uma reunião aberta sobre o projeto que define como a cidade vai gastar o dinheiro em 2027. O texto já está na terceira versão enviada para substituir o original.",
     "o_que_muda_na_sua_vida": "O orçamento decide quanto vai para saúde, escolas, ruas e transporte no ano que vem. O aviso não traz o resultado da reunião. Você pode procurar a gravação nas redes sociais da Câmara.",
+    "fiscal_cobra": "O projeto já foi trocado e está na terceira versão. O que mudou de uma para outra? A Prefeitura precisa explicar isso ao morador.",
     "categoria": "Câmara e Leis",
     "data": "2026-12-14",
     "fonte_nome": "Câmara Municipal de Ouro Preto",
     "link_original": "https://cmop.mg.gov.br/audiencia-publica-ira-debater-projeto-de-lei-referente-ao-orcamento-para-2027/",
-    "url_imagem": "images/capas/dinheiro.svg"
+    "url_imagem": "images/cidade/telhados.webp",
+    "credito_imagem": "Casas de Ouro Preto. Foto de arquivo: upslon / Wikimedia Commons (CC BY 2.0)"
   },
   {
     "titulo_popular": "Natal em Ouro Preto termina com cortejo na Praça Tiradentes no dia 24",
@@ -157,26 +205,31 @@
     "data": "2026-12-03",
     "fonte_nome": "Jornal Voz Ativa",
     "link_original": "https://jornalvozativa.com/cultura/natal-historico-ouro-preto-2026-programacao-completa/",
-    "url_imagem": "images/capas/natal.svg"
+    "url_imagem": "images/cidade/praca-tiradentes-noite.webp",
+    "credito_imagem": "Praça Tiradentes à noite. Foto de arquivo: MTur Destinos / Wikimedia Commons (domínio público)"
   },
   {
-    "titulo_popular": "Câmara devolve dinheiro para ajudar a pagar motoristas com salário atrasado",
+    "titulo_popular": "Transporte da Prefeitura: motoristas cooperados esperam pagamento atrasado",
     "resumo_simples": "A Câmara começou a devolver à Prefeitura o dinheiro que economizou em 2026. A ideia é que os trabalhadores cooperados do transporte recebam um mês atrasado até 23 de dezembro. A Câmara lembra que quem faz o pagamento é a Prefeitura.",
     "o_que_muda_na_sua_vida": "Se você é cooperado do transporte, confira se o pagamento caiu até o dia 23. A Câmara prometeu mostrar até 31 de dezembro quanto devolveu em 2025 e 2026.",
+    "fiscal_cobra": "Trabalhador não pode depender de sobra da Câmara para receber. Por que o pagamento atrasou? Quando os outros meses vão ser acertados, se ainda houver?",
     "categoria": "Câmara e Leis",
     "data": "2026-12-03",
     "fonte_nome": "Câmara Municipal de Ouro Preto",
     "link_original": "https://cmop.mg.gov.br/camara-municipal-de-ouro-preto-devolve-recursos-e-negocia-parte-do-pagamento-de-cooperados-do-transporte-da-prefeitura/",
-    "url_imagem": "images/capas/transito.svg"
+    "url_imagem": "images/cidade/onibus-praca.webp",
+    "credito_imagem": "Ônibus no Centro de Ouro Preto. Foto de arquivo: Rafael Delazari / Wikimedia Commons (CC BY 2.0)"
   },
   {
     "titulo_popular": "2027 será o Ano do Zé Pereira em Ouro Preto",
     "resumo_simples": "Uma nova lei declara 2027 o Ano do Zé Pereira de Cultura Popular. É uma homenagem aos 160 anos do Bloco Zé Pereira dos Lacaios.",
     "o_que_muda_na_sua_vida": "A Prefeitura fica autorizada a criar eventos, projetos e atividades nas escolas sobre o tema durante o ano. A lei ainda não traz datas nem programação.",
+    "fiscal_cobra": "Homenagem no papel é pouco. Quanto a Prefeitura vai investir nos blocos e na cultura popular em 2027?",
     "categoria": "Diário Oficial Resumido",
     "data": "2026-11-27",
     "fonte_nome": "Diário Oficial de Ouro Preto, edição 4037",
     "link_original": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4066",
-    "url_imagem": "images/capas/cultura.svg"
+    "url_imagem": "images/cidade/praca-museu.webp",
+    "credito_imagem": "Monumento a Tiradentes e Museu da Inconfidência. Foto de arquivo: MTur Destinos / Wikimedia Commons (domínio público)"
   }
 ]
