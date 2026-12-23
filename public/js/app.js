@@ -257,9 +257,9 @@
     const [marca, retrato] = await Promise.all([
       carregarImagem("/images/marca-marco-de-araujo.webp"),
       carregarImagem(imagemSegura(n.url_imagem)).catch(() => carregarImagem(CAPA_PADRAO)),
-      document.fonts?.load('400 60px "Archivo Black"', "Aã").catch(() => null),
-      document.fonts?.load('400 32px "Archivo"', "Aã").catch(() => null),
-      document.fonts?.load('700 32px "Archivo"', "Aã").catch(() => null)
+      document.fonts?.load('800 60px "Plus Jakarta Sans"', "Aã").catch(() => null),
+      document.fonts?.load('400 32px "Work Sans"', "Aã").catch(() => null),
+      document.fonts?.load('700 32px "Work Sans"', "Aã").catch(() => null)
     ]);
     const L = 1080, A = 1920, M = 70, FOTO = 608, PE = 360;
     const tela = el("canvas", { width: L, height: A });
@@ -280,14 +280,14 @@
     y += 14;
 
     if (n.credito_imagem) {
-      c.font = "400 20px Archivo, Arial, sans-serif"; c.fillStyle = "#4A5870";
+      c.font = '400 20px "Work Sans", Arial, sans-serif'; c.fillStyle = "#4A5870";
       for (const linha of quebrarLinhas(c, n.credito_imagem, L - 2 * M).slice(0, 3)) { y += 25; c.fillText(linha, M, y); }
     }
     y += 18;
 
     // Diminui as letras até o título e o subtítulo caberem inteiros acima do pé.
-    const fonteTitulo = (t) => `400 ${t}px "Archivo Black", "Arial Black", Arial, sans-serif`;
-    const fonteSub = (t) => `400 ${t}px Archivo, Arial, sans-serif`;
+    const fonteTitulo = (t) => `800 ${t}px "Plus Jakarta Sans", Arial, sans-serif`;
+    const fonteSub = (t) => `400 ${t}px "Work Sans", Arial, sans-serif`;
     let t = 66, sub, titulo, sobra;
     do {
       t -= 2;
@@ -306,9 +306,9 @@
 
     c.fillStyle = "#1F3B5E"; c.fillRect(0, A - PE, L, PE);
     c.fillStyle = "#fff"; c.textAlign = "center";
-    c.font = "700 36px Archivo, Arial, sans-serif";
+    c.font = '700 36px "Work Sans", Arial, sans-serif';
     c.fillText("Leia a matéria completa em", L / 2, A - PE + 60);
-    c.font = '400 48px "Archivo Black", "Arial Black", Arial, sans-serif';
+    c.font = '800 48px "Plus Jakarta Sans", Arial, sans-serif';
     c.fillText("marcodearaujo.com.br", L / 2, A - PE + 118);
 
     const blob = await new Promise((certo) => tela.toBlob(certo, "image/jpeg", 0.92));
@@ -482,7 +482,7 @@
   mudarLetra(0);
 
   $("direitos").textContent = `© ${new Date().getFullYear()} Marco de Araújo`;
-  $("hoje").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
+  $("hoje").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" }).replace("-feira", "");
 
   /* ---------- começo ---------- */
 
