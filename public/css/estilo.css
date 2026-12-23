@@ -140,6 +140,7 @@ button { cursor: pointer; }
 .materia { width: min(760px, 100%); max-width: 100%; max-height: min(94dvh, 1000px); margin: auto; padding: 0; border: 0; border-radius: 18px; color: var(--tinta); background: #fff; overflow-y: auto; overscroll-behavior: contain; }
 .materia::backdrop { background: rgb(20 33 58 / .78); }
 .materia .foto img { width: 100%; aspect-ratio: 16 / 8; object-fit: cover; }
+.materia .foto.inteira img { aspect-ratio: 16 / 9; }
 .materia .corpo { padding: clamp(18px, 4vw, 36px); display: grid; gap: 17px; }
 .credito { font-size: .85rem; color: var(--cinza); }
 .materia h2 { font: 400 clamp(1.45rem, 4.4vw, 2.1rem)/1.12 var(--titulo); }
