@@ -189,19 +189,149 @@
     else $("contador")?.addEventListener("load", contar, { once: true });
   }
 
+  /* ---------- compartilhar no Instagram ---------- */
+
+  // O Instagram não deixa um site postar direto no story. No celular, abrimos o "Compartilhar" do aparelho já com a imagem pronta;
+  // onde isso não existe (computador), a pessoa baixa a imagem.
+  const ICONE_INSTAGRAM = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor" stroke="none"/></svg>';
+  const noCelular = matchMedia("(pointer: coarse)").matches;
+
+  function carregarImagem(src) {
+    return new Promise((certo, errado) => {
+      const img = new Image();
+      if (/^https:/.test(src)) img.crossOrigin = "anonymous";
+      img.onload = () => certo(img);
+      img.onerror = () => errado(new Error(`Imagem não abriu: ${src}`));
+      img.src = src;
+    });
+  }
+
+  function quebrarLinhas(c, texto, largura) {
+    const linhas = [];
+    let atual = "";
+    for (const palavra of texto.split(/\s+/)) {
+      const teste = atual ? `${atual} ${palavra}` : palavra;
+      if (atual && c.measureText(teste).width > largura) { linhas.push(atual); atual = palavra; } else atual = teste;
+    }
+    return [...linhas, atual];
+  }
+
+  // Desenha a imagem do story (1080x1920): marca, foto, título, subtítulo e endereço do site.
+  async function imagemDoStory(n) {
+    const [marca, retrato] = await Promise.all([
+      carregarImagem("/images/marca-marco-de-araujo.webp"),
+      carregarImagem(imagemSegura(n.url_imagem)).catch(() => carregarImagem(CAPA_PADRAO)),
+      document.fonts?.load('400 60px "Archivo Black"', "Aã").catch(() => null),
+      document.fonts?.load('400 32px "Archivo"', "Aã").catch(() => null),
+      document.fonts?.load('700 32px "Archivo"', "Aã").catch(() => null)
+    ]);
+    const L = 1080, A = 1920, M = 70, FOTO = 608, PE = 360;
+    const tela = el("canvas", { width: L, height: A });
+    const c = tela.getContext("2d");
+    c.fillStyle = "#fff"; c.fillRect(0, 0, L, A);
+
+    // O alto e o pé ficam livres: o Instagram cobre essas partes com os botões dele.
+    const lm = 580, am = lm * marca.height / marca.width;
+    let y = 190;
+    c.drawImage(marca, (L - lm) / 2, y, lm, am);
+    y += am + 36;
+
+    const escala = Math.max(L / retrato.width, FOTO / retrato.height);
+    const lf = L / escala, af = FOTO / escala;
+    c.drawImage(retrato, (retrato.width - lf) / 2, (retrato.height - af) / 2, lf, af, 0, y, L, FOTO);
+    y += FOTO;
+    c.fillStyle = "#B3261E"; c.fillRect(0, y, L, 10);
+    y += 14;
+
+    if (n.credito_imagem) {
+      c.font = "400 20px Archivo, Arial, sans-serif"; c.fillStyle = "#4A5870";
+      for (const linha of quebrarLinhas(c, n.credito_imagem, L - 2 * M).slice(0, 3)) { y += 25; c.fillText(linha, M, y); }
+    }
+    y += 18;
+
+    // Diminui as letras até o título e o subtítulo caberem inteiros acima do pé.
+    const fonteTitulo = (t) => `400 ${t}px "Archivo Black", "Arial Black", Arial, sans-serif`;
+    const fonteSub = (t) => `400 ${t}px Archivo, Arial, sans-serif`;
+    let t = 66, sub, titulo, sobra;
+    do {
+      t -= 2;
+      sub = Math.max(26, Math.round(t * .58));
+      c.font = fonteTitulo(t); titulo = quebrarLinhas(c, n.titulo_popular, L - 2 * M);
+      c.font = fonteSub(sub); sobra = quebrarLinhas(c, n.resumo_simples, L - 2 * M);
+    } while (t > 40 && y + titulo.length * t * 1.12 + 20 + sobra.length * sub * 1.32 > A - PE - 30);
+    const cabem = Math.max(1, Math.floor((A - PE - 30 - y - titulo.length * t * 1.12 - 20) / (sub * 1.32)));
+    if (sobra.length > cabem) { sobra = sobra.slice(0, cabem); sobra[cabem - 1] = sobra[cabem - 1].replace(/[\s.,;:]*\S*$/, "…"); }
+
+    c.fillStyle = "#14213A"; c.font = fonteTitulo(t);
+    for (const linha of titulo) { y += t * 1.12; c.fillText(linha, M, y); }
+    y += 20;
+    c.fillStyle = "#33415C"; c.font = fonteSub(sub);
+    for (const linha of sobra) { y += sub * 1.32; c.fillText(linha, M, y); }
+
+    c.fillStyle = "#1F3B5E"; c.fillRect(0, A - PE, L, PE);
+    c.fillStyle = "#fff"; c.textAlign = "center";
+    c.font = "700 36px Archivo, Arial, sans-serif";
+    c.fillText("Leia a matéria completa em", L / 2, A - PE + 60);
+    c.font = '400 48px "Archivo Black", "Arial Black", Arial, sans-serif';
+    c.fillText("marcodearaujo.com.br", L / 2, A - PE + 118);
+
+    const blob = await new Promise((certo) => tela.toBlob(certo, "image/jpeg", 0.92));
+    if (!blob) throw new Error("A imagem não foi criada");
+    return new File([blob], `story-${n.slug}.jpg`, { type: "image/jpeg" });
+  }
+
+  function areaInstagram(n) {
+    const endereco = `${location.origin}/materia/${n.slug}`;
+    const recado = el("div", { class: "insta", role: "status" });
+    // A imagem fica pronta ao abrir a matéria, senão o celular bloqueia o "Compartilhar".
+    const imagem = imagemDoStory(n).catch((erro) => { console.error("Imagem do story:", erro); return null; });
+    let enderecoDaImagem = "";
+
+    async function compartilhar() {
+      let copia;
+      try { copia = navigator.clipboard.writeText(endereco).then(() => true, () => false); } catch { copia = false; }
+      const arquivo = await imagem;
+      const pelaLista = arquivo && noCelular && navigator.canShare?.({ files: [arquivo] });
+      let abriu = false;
+      if (pelaLista) {
+        try { await navigator.share({ files: [arquivo] }); abriu = true; } catch (erro) { if (erro.name === "AbortError") return; }
+      }
+      const copiou = await copia;
+      const partes = [];
+      if (!abriu && arquivo) {
+        URL.revokeObjectURL(enderecoDaImagem);
+        enderecoDaImagem = URL.createObjectURL(arquivo);
+        partes.push(
+          el("p", {}, noCelular ? "Toque na imagem e segure para salvar. Depois, poste no seu story." : "Baixe a imagem e poste no seu story pelo celular."),
+          el("img", { class: "insta-previa", src: enderecoDaImagem, alt: "Imagem pronta para o story" }),
+          el("a", { class: "botao", href: enderecoDaImagem, download: arquivo.name }, "Baixar imagem"));
+      } else if (!arquivo) partes.push(el("p", {}, "Não conseguimos criar a imagem. Tire um print da matéria para postar."));
+      partes.push(el("p", {}, el("b", {}, "Para o link abrir o site: "), `${copiou ? "ele já foi copiado. No" : "copie o endereço abaixo. No"} story, toque em Figurinhas, escolha Link e cole.`));
+      if (!copiou) partes.push(el("textarea", { readonly: "", rows: 3, "aria-label": "Link da matéria", onfocus: (e) => e.target.select() }, endereco));
+      recado.replaceChildren(...partes);
+      recado.scrollIntoView({ block: "nearest" });
+    }
+
+    const botao = el("button", { type: "button", class: "botao botao-insta", onclick: compartilhar });
+    botao.innerHTML = ICONE_INSTAGRAM;
+    botao.append("Compartilhe no Insta");
+    return { botao, recado };
+  }
+
   function abrirPeloEndereco() {
     const slug = decodeURIComponent((/^#materia\/(.+)$/.exec(location.hash) || /^\/materia\/([^/]+?)(?:\.html)?\/?$/.exec(location.pathname) || [])[1] || "").replace(/-$/, "");
     const n = slug && noticias.find((x) => x.slug === slug);
     calar();
     if (!n) { if (janela.open) janela.close(); return; }
     const zap = `https://wa.me/?text=${encodeURIComponent(`${n.titulo_popular}\n${location.origin}/materia/${n.slug}`)}`;
+    const insta = areaInstagram(n);
     janela.replaceChildren(
       el("button", { type: "button", class: "fechar", "aria-label": "Fechar a notícia", onclick: () => janela.close() }, "×"),
       foto(n, true),
       el("div", { class: "corpo" }, credito(n), etiqueta(n), el("h2", { id: "materia-titulo" }, n.titulo_popular),
         el("p", { class: "resumo" }, n.resumo_simples), textoCompleto(n), muda(n), cobra(n),
         el("div", { class: "fonte" }, selo(n), el("div", { class: "acoes" }, botaoFonte(n),
-          el("a", { class: "botao botao-linha", href: zap, target: "_blank", rel: "noopener" }, "Mandar no WhatsApp"), botaoOuvir(n)), listaDeFontes(n))));
+          el("a", { class: "botao botao-linha", href: zap, target: "_blank", rel: "noopener" }, "Mandar no WhatsApp"), insta.botao, botaoOuvir(n)), insta.recado, listaDeFontes(n))));
     if (!janela.open) janela.showModal();
     janela.scrollTop = 0;
     document.title = `${n.titulo_popular} | Marco de Araújo`;

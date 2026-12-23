@@ -93,6 +93,13 @@ button { cursor: pointer; }
 .botao-linha { background: #fff; color: var(--marinho); border-color: var(--marinho); }
 .botao-linha:hover { background: var(--marinho); border-color: var(--marinho); color: #fff; }
 .acoes { display: flex; flex-wrap: wrap; gap: 10px; }
+.botao-insta { background: #B02A78; border-color: #B02A78; }
+.botao-insta:hover { background: #8C1F5E; border-color: #8C1F5E; }
+.botao-insta svg { width: 22px; height: 22px; flex: none; }
+.insta { display: grid; gap: 12px; justify-items: start; background: var(--claro); border-radius: 14px; padding: 16px; }
+.insta:empty { display: none; }
+.insta textarea { width: 100%; font: inherit; padding: 10px; border: 2px solid var(--linha); border-radius: 10px; }
+.insta-previa { max-height: 380px; width: auto; border: 1px solid var(--linha); border-radius: 10px; }
 
 /* lista */
 .noticias { padding-block: clamp(30px, 4vw, 56px); outline: 0; }
