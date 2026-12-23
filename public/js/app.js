@@ -140,7 +140,7 @@
     const destaques = resto.slice(0, 3);
     const demais = resto.slice(3);
     return [
-      el("h1", { class: "so-leitor" }, "Notícias de Ouro Preto, por Marco de Araújo, Fiscal do Povo"),
+      el("h1", { class: "so-leitor" }, "Notícias de Ouro Preto, por Marco de Araújo, Fiscal do Povo Ouropretano"),
       manchete(principal),
       el("section", { class: "largura" }, tituloDaFaixa("Destaques"), el("div", { class: "trio" }, ...destaques.map((n) => cartao(n)))),
       cobrancas(noticias.filter((n) => n.fiscal_cobra).slice(0, 3)),
@@ -188,24 +188,6 @@
   }
 
   /* ---------- notícia aberta ---------- */
-
-  const temVoz = "speechSynthesis" in window;
-  const calar = () => { if (temVoz) speechSynthesis.cancel(); };
-
-  function botaoOuvir(n) {
-    if (!temVoz) return null;
-    const parado = "Ouvir a notícia";
-    const b = el("button", { type: "button", class: "botao botao-linha", onclick: () => {
-      if (b.textContent !== parado) { calar(); b.textContent = parado; return; }
-      const fala = new SpeechSynthesisUtterance(`${n.titulo_popular}. ${n.resumo_simples} ${paragrafos(n).map((p) => p.replace(/^## (.*)$/, "$1.")).join(" ")} O que muda na sua vida: ${n.o_que_muda_na_sua_vida || ""} ${n.fiscal_cobra ? `O Fiscal do Povo cobra: ${n.fiscal_cobra}` : ""}`);
-      fala.lang = "pt-BR";
-      const voz = speechSynthesis.getVoices().find((v) => /^pt[-_]BR/i.test(v.lang));
-      if (voz) fala.voice = voz;
-      fala.onend = fala.onerror = () => { b.textContent = parado; };
-      calar(); speechSynthesis.speak(fala); b.textContent = "Parar de ouvir";
-    } }, parado);
-    return b;
-  }
 
   // Conta a matéria aberta no contador de visitas. Se ele falhar ou for bloqueado, o site segue normal.
   // Quem chega direto na página da matéria já é contado pela própria página.
@@ -379,7 +361,7 @@
         el("p", { class: "assinatura" }, quando(n), " · Fonte: ", n.fonte_nome)),
       el("div", { class: "partilha", role: "group", "aria-label": "Compartilhar" }, ...botoesDePartilha(n, noInsta, true)),
       el("figure", {}, foto(n, true), n.credito_imagem ? el("figcaption", {}, n.credito_imagem) : null),
-      el("div", { class: "ferramentas" }, botaoOuvir(n), tamanho),
+      el("div", { class: "ferramentas" }, tamanho),
       textoCompleto(n),
       n.o_que_muda_na_sua_vida ? el("section", { class: "muda" }, el("h2", {}, "O que muda na sua vida"), el("p", {}, n.o_que_muda_na_sua_vida)) : null,
       n.fiscal_cobra ? el("section", { class: "cobra" }, el("h2", {}, "O Fiscal do Povo cobra"), el("p", {}, n.fiscal_cobra)) : null,
@@ -393,13 +375,12 @@
 
   /* ---------- navegação ---------- */
 
-  const tituloDoSite = "Marco de Araújo, Fiscal do Povo | Ouro Preto Hoje";
+  const tituloDoSite = "Marco de Araújo, Fiscal do Povo Ouropretano | Ouro Preto Hoje";
   if ("scrollRestoration" in history) history.scrollRestoration = "manual";
 
   function abrirEndereco(altura = 0) {
     const slug = decodeURIComponent((/^#materia\/(.+)$/.exec(location.hash) || /^\/materia\/([^/]+?)(?:\.html)?\/?$/.exec(location.pathname) || [])[1] || "").replace(/-$/, "");
     const q = new URLSearchParams(location.search);
-    calar();
     atual = (slug && noticias.find((x) => x.slug === slug)) || null;
     if (slug && !atual) history.replaceState(null, "", "/");
     categoria = CATEGORIAS.includes(q.get("assunto")) ? q.get("assunto") : "";
@@ -439,7 +420,6 @@
     if (location.hash && !location.hash.startsWith("#materia/")) return;
     abrirEndereco(e.state?.altura || 0);
   });
-  window.addEventListener("pagehide", calar);
 
   /* ---------- menu, busca e letra ---------- */
 

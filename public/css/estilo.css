@@ -52,8 +52,8 @@ main { min-height: 100vh; outline: 0; }
 .icone { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; }
 .icone svg { width: 27px; fill: none; stroke: var(--azul); stroke-width: 2.6; stroke-linecap: round; }
 /* O kit pede no mínimo 140px de largura e 8% de respiro. */
-.marca { display: block; padding: 12px; }
-.marca img { width: 144px; height: auto; }
+.marca { display: block; padding: 13px; }
+.marca img { width: 160px; height: auto; }
 .busca { padding-bottom: 10px; }
 .busca input { width: 100%; height: 48px; padding: 0 14px; border: 2px solid var(--azul); border-radius: 8px; background: #fff; }
 .busca input::placeholder { color: var(--cinza); opacity: 1; }
@@ -133,7 +133,7 @@ main { min-height: 100vh; outline: 0; }
 .assinatura { color: var(--cinza); font-size: .88rem; line-height: 1.4; }
 .materia figure { margin: 16px -16px 0; }
 .materia figcaption { padding: 7px 16px 0; font-size: .8rem; line-height: 1.4; color: var(--cinza); }
-.ferramentas { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; }
+.ferramentas { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 10px; margin-top: 16px; }
 .letra { display: flex; align-items: center; gap: 6px; }
 .letra span { margin-right: auto; }
 .letra button { width: 48px; height: 48px; border: 2px solid var(--linha); border-radius: 8px; background: #fff; font-weight: 700; }
@@ -209,8 +209,8 @@ main { min-height: 100vh; outline: 0; }
   .faixa-linha { padding-right: 24px; min-height: 38px; }
   .lema { display: block; }
   .topo-linha { min-height: 84px; }
-  .marca { padding: 16px; }
-  .marca img { width: 196px; }
+  .marca { padding: 17px; }
+  .marca img { width: 212px; }
   .assuntos-linha { justify-content: center; gap: 14px; }
   .assuntos a { font-size: 16px; }
   .manchete { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 32px; padding: 28px 24px 0; }

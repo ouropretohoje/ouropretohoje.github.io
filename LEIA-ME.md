@@ -1,7 +1,7 @@
 # Ouro Preto Hoje
 
 Site de notícias de Ouro Preto em português simples.
-Pertence a **Marco de Araújo, Fiscal do Povo**.
+Pertence a **Marco de Araújo, Fiscal do Povo Ouropretano**.
 
 ## Ver o site no seu computador
 
