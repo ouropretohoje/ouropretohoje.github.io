@@ -249,7 +249,7 @@
     c.fillStyle = "#fff"; c.fillRect(0, 0, L, A);
 
     // O alto e o pé ficam livres: o Instagram cobre essas partes com os botões dele.
-    const lm = 430, am = lm * marca.height / marca.width;
+    const lm = 600, am = lm * marca.height / marca.width;
     let y = 190;
     c.drawImage(marca, (L - lm) / 2, y, lm, am);
     y += am + 36;
@@ -422,6 +422,10 @@
   });
 
   /* ---------- menu, busca e letra ---------- */
+
+  // Logo grande no começo da página; menor quando a faixa azul do alto some da tela.
+  new IntersectionObserver(([e]) => document.querySelector(".topo").classList.toggle("compacto", !e.isIntersecting))
+    .observe(document.querySelector(".faixa"));
 
   $("abrir-menu").addEventListener("click", () => $("menu").showModal());
   for (const d of [$("menu"), $("folha")]) d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); });
