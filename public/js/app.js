@@ -132,7 +132,16 @@
     el("thead", {}, el("tr", {}, ...p.colunas.map((c) => el("th", { scope: "col" }, c)))),
     el("tbody", {}, ...p.linhas.map((l) => el("tr", {}, ...l.map((c, i) => celula(c, i === 0)))))),
   p.legenda ? el("p", { class: "nota" }, p.legenda) : null);
+  // { resposta, id, apresentacao, textos, assinatura, nota }: nota enviada por alguém citado na matéria.
+  // { aviso, link, texto_link }: aviso no alto que leva até ela.
+  const respostaNoTexto = (p) => el("section", { class: "resposta", id: p.id }, el("h3", {}, p.resposta),
+    p.apresentacao ? el("p", { class: "nota" }, p.apresentacao) : null,
+    el("blockquote", {}, ...(p.textos || []).map((t) => el("p", {}, t))),
+    p.assinatura ? el("p", { class: "assinatura" }, p.assinatura) : null,
+    p.nota ? el("p", { class: "nota" }, el("b", {}, "Nota do site: "), p.nota) : null);
   function pedaco(p) {
+    if (p && p.resposta) return respostaNoTexto(p);
+    if (p && p.aviso) return el("p", { class: "atualizacao" }, el("b", {}, "Atualização: "), `${p.aviso} `, el("a", { href: `#${p.link}` }, p.texto_link));
     if (p && p.imagem) return imagemNoTexto(p);
     if (p && p.tabela && Array.isArray(p.colunas) && Array.isArray(p.linhas)) return tabelaNoTexto(p);
     const t = typeof p === "string" ? p : "";

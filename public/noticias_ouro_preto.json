@@ -4,6 +4,11 @@
     "destaque_titulo": "2.233%",
     "resumo_simples": "Os valores foram declarados por eles mesmos à Justiça Eleitoral. Na mesma Câmara, seis vereadores já têm três mandatos ou mais, e um está lá há 17 anos. Ouro Preto precisa de renovação.",
     "texto_completo": [
+      {
+        "aviso": "a vereadora Lílian França enviou resposta.",
+        "link": "resposta-lilian-franca",
+        "texto_link": "Leia no fim da matéria."
+      },
       "Ouro Preto troca pouco de vereador. Das 15 cadeiras da Câmara, 12 são de gente que já tinha mandato antes da última eleição. Só três são de vereadores de primeiro mandato: Carlinhos Mendes, Ricardo Gringo e Titão.",
       {
         "imagem": "/images/materias/vereadores-cadeiras.webp",
@@ -302,7 +307,7 @@
       "## De onde veio a diferença, segundo as declarações",
       "Luciano Barbosa: a parte dele em uma construtora passou de R$ 10 mil, em 2016, para R$ 200 mil, em 2020. Em 2024 entrou ainda uma casa de R$ 120 mil.",
       "Lílian França: o salto aconteceu entre 2018 e 2020, antes de ela ser vereadora, mas durante o mandato do marido, o ex-vereador Wander Albuquerque. Em 2020 ela declarou uma casa de R$ 1,5 milhão e um sítio de R$ 2 milhões. O sítio não apareceu em 2024 e voltou em 2026.",
-      "A casa já estava na declaração de Wander em 2016, por R$ 500 mil. Por isso, parte da alta pode ser de bens que o casal já tinha. Cabe a ela explicar.",
+      "A casa já estava na declaração de Wander em 2016, por R$ 500 mil. Por isso, parte da alta pode ser de bens que o casal já tinha. A vereadora enviou uma resposta, que está no fim da matéria.",
       "Zé do Binga: em 2008 declarou um carro. Em 2024, uma casa de R$ 200 mil e dois carros.",
       "Luiz Gonzaga do Morro: entre 2020 e 2024 entraram um apartamento de R$ 235 mil e uma aplicação de R$ 115 mil.",
       "Alex Brito: em 2024, já no fim do primeiro mandato, apareceram duas casas, que somam R$ 600 mil.",
@@ -321,7 +326,19 @@
         "descricao": "Mapa mental com as seis maiores altas de patrimônio declarado: Luciano Barbosa 2.233%, Lílian França 1.869%, Zé do Binga 892%, Luiz Gonzaga do Morro 704%, Alex Brito 680% e Alessandro Sandrinho 140%.",
         "legenda": "Fonte: declarações dos candidatos ao TSE. Altas sem descontar a inflação. Fotos: Divulgação/TSE."
       },
-      "Esta matéria usa documentos públicos. O espaço está aberto a todos os vereadores citados. A resposta de cada um será publicada aqui."
+      "Esta matéria usa documentos públicos. O espaço está aberto a todos os vereadores citados. A resposta de cada um será publicada aqui.",
+      {
+        "resposta": "Resposta da vereadora Lílian França",
+        "id": "resposta-lilian-franca",
+        "apresentacao": "A assessoria de comunicação da vereadora Lílian França enviou a nota abaixo. As informações foram dadas pela própria parlamentar e são de responsabilidade dela. O texto está publicado na íntegra.",
+        "textos": [
+          "“Em relação à matéria publicada sobre o crescimento de 2.000% do patrimônio declarado pela vereadora Lílian França, esclarecemos que os imóveis mencionados correspondem à casa em Amarantina, onde a vereadora reside com sua família desde 1998, e a um sítio adquirido pela família em 2006.",
+          "Portanto, ambos os imóveis já pertenciam à família antes de seu ingresso na Câmara Municipal, não representando acréscimo patrimonial durante seus mandatos como vereadora.",
+          "A variação dos valores declarados não corresponde à aquisição desses bens durante sua atuação parlamentar.”"
+        ],
+        "assinatura": "Assessoria de Comunicação da vereadora Lílian França",
+        "nota": "a alta publicada na matéria é de 1.869%, entre as declarações de 2012 e 2026. A matéria já informava que o salto ocorreu entre 2018 e 2020, antes de ela ser vereadora. O site não teve acesso aos documentos dos imóveis."
+      }
     ],
     "o_que_muda_na_sua_vida": "É o vereador que fiscaliza o prefeito, vota o orçamento e aprova as leis da cidade. Se a Câmara não se renova e não presta contas, quem paga é você, no posto de saúde, na rua e no imposto. Os bens de qualquer candidato podem ser vistos de graça no site DivulgaCandContas, do TSE.",
     "fiscal_cobra": "Senhores vereadores, mostrem ao povo o que fizeram em tantos anos de Câmara: leis, fiscalizações e o destino de cada emenda, com nome e valor. E expliquem, com documentos, como o patrimônio cresceu. Quem não deve não teme. Mandato é emprestado pelo povo, e Ouro Preto precisa de renovação.",
