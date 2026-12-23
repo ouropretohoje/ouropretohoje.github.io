@@ -26,7 +26,7 @@ ouro-preto-hoje/
 │   ├── imagens.py                 escolhe a imagem
 │   ├── gerar_capa.py              desenha as capas ilustradas
 │   ├── coletar.py                 só busca os textos, sem inteligência artificial
-│   └── instrucoes_do_jornalista.md   linha editorial e como o robô deve escrever (pode editar)
+│   └── instrucoes_do_robo.md   linha editorial e como o robô deve escrever (pode editar)
 ├── dados/                         memória do robô e notícias seguradas para revisão
 ├── configuracao/                  arquivo opcional para o aplicativo do Claude
 └── .github/workflows/             atualização das 7h e publicação

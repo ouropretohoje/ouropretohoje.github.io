@@ -23,7 +23,7 @@ RAIZ = Path(__file__).resolve().parent.parent
 NOTICIAS = RAIZ / "public" / "noticias_ouro_preto.json"
 ESTADO = RAIZ / "dados" / "estado.json"
 REVISAR = RAIZ / "dados" / "para_revisar.json"
-INSTRUCOES = Path(__file__).with_name("instrucoes_do_jornalista.md")
+INSTRUCOES = Path(__file__).with_name("instrucoes_do_robo.md")
 
 MODELO = os.getenv("MODELO_CLAUDE") or "claude-sonnet-5-6"   # mais barato: claude-haiku-5-5
 CATEGORIAS = ["Prefeitura e Obras", "Câmara e Leis", "Diário Oficial Resumido", "Acontece na Cidade"]
