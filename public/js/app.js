@@ -10,6 +10,7 @@
   let categoria = "";
   let busca = "";
   let visiveis = POR_VEZ;
+  let atual = null;
 
   /* ---------- ajudantes ---------- */
 
@@ -55,8 +56,17 @@
 
   /* ---------- pedaços da página ---------- */
 
-  const cobra = (n) => (n.fiscal_cobra
-    ? el("div", { class: "cobra" }, el("b", {}, "O Fiscal do Povo cobra"), n.fiscal_cobra) : null);
+  const NOME_CURTO = { "Prefeitura e Obras": "Prefeitura", "Câmara e Leis": "Câmara", "Diário Oficial Resumido": "Diário Oficial", "Acontece na Cidade": "Cidade" };
+  const ICONE_ZAP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.9 9.9 0 1 0 12.04 2zm0 1.8a8.1 8.1 0 1 1-4.3 14.97l-.31-.19-3 .87.9-2.92-.2-.32A8.1 8.1 0 0 1 12.04 3.8zM8.6 7.3c-.18 0-.47.07-.72.34-.25.27-.95.92-.95 2.25s.97 2.61 1.1 2.8c.14.17 1.9 2.98 4.65 4.06 2.3.9 2.76.72 3.26.68.5-.05 1.6-.65 1.83-1.29.22-.63.22-1.17.16-1.28-.07-.12-.25-.19-.52-.32-.27-.14-1.6-.8-1.85-.88-.25-.09-.43-.14-.61.13-.18.27-.7.88-.86 1.06-.16.18-.31.2-.58.07-.27-.14-1.15-.42-2.18-1.35-.8-.72-1.35-1.6-1.5-1.88-.16-.27-.02-.41.12-.55.12-.12.27-.31.4-.47.14-.16.18-.27.27-.45.1-.18.05-.34-.02-.47-.07-.14-.6-1.47-.84-2-.2-.48-.42-.44-.61-.45z"/></svg>';
+  const ICONE_COPIAR = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3A4.5 4.5 0 0 0 13 4.6l-1.2 1.2M14 10a4.5 4.5 0 0 0-6.4 0l-3 3A4.5 4.5 0 0 0 11 19.4l1.2-1.2"/></svg>';
+  const ICONE_MAIS = '<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5M5 12v8h14v-8"/></svg>';
+
+  // Só para os ícones fixos deste arquivo; textos das notícias entram sempre pelo "el".
+  function comIcone(no, icone, ...resto) {
+    no.innerHTML = icone;
+    no.append(...resto);
+    return no;
+  }
 
   function foto(n, urgente) {
     const img = el("img", {
@@ -64,20 +74,28 @@
       loading: urgente ? "eager" : "lazy", decoding: "async", referrerpolicy: "no-referrer",
       onerror: () => { if (!img.src.endsWith(CAPA_PADRAO)) img.src = CAPA_PADRAO; }
     });
-    // "foto_inteira": para montagens, que não podem ser cortadas no destaque.
-    return el("div", { class: n.foto_inteira ? "foto inteira" : "foto" }, img);
+    return el("div", { class: "foto" }, img);
   }
-  const etiqueta = (n) => el("p", { class: "etiqueta" }, el("b", {}, n.categoria), el("time", { datetime: n.data }, dataBonita(n.data)));
-  const credito = (n) => (n.credito_imagem ? el("p", { class: "credito" }, n.credito_imagem) : null);
-  const muda = (n) => (n.o_que_muda_na_sua_vida
-    ? el("div", { class: "muda" }, el("b", {}, "O que muda na sua vida"), n.o_que_muda_na_sua_vida) : null);
+  const chapeu = (n) => el("p", { class: "chapeu" }, NOME_CURTO[n.categoria] || n.categoria);
+  const quando = (n) => el("time", { datetime: n.data }, dataBonita(n.data));
+  const enderecoDe = (n) => `${location.origin}/materia/${n.slug}`;
+  const linkZap = (n) => `https://wa.me/?text=${encodeURIComponent(`*${n.titulo_popular}*\n\n${enderecoDe(n)}`)}`;
+  const botaoZap = (n, classe, texto) => comIcone(el("a", {
+    class: classe, href: linkZap(n), target: "_blank", rel: "noopener",
+    "aria-label": `${texto}: mandar pelo WhatsApp a notícia ${n.titulo_popular} (abre em outra aba)`
+  }), ICONE_ZAP, el("span", {}, texto));
 
-  function selo(n) {
-    const caixa = el("p", { class: "selo" });
-    caixa.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#1F3B5E"/><path d="M6.8 12.4l3.6 3.7 6.8-7.9" fill="none" stroke="#fff" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-    caixa.append(el("span", {}, "Fonte: ", el("strong", {}, n.fonte_nome)));
-    return caixa;
+  // Link que troca de página sem recarregar. Abrir em outra aba continua funcionando.
+  function rota(props, ...filhos) { return el("a", { ...props, "data-rota": "" }, ...filhos); }
+  const linkMateria = (n) => rota({ class: "titulo-link", href: `/materia/${n.slug}` }, n.titulo_popular);
+  const enderecoAssunto = (c) => (c ? `/?assunto=${encodeURIComponent(c)}` : "/");
+
+  function cartao(n, tipo = "cartao") {
+    return el("article", { class: tipo }, foto(n), el("div", { class: "cartao-texto" }, chapeu(n), el("h3", {}, linkMateria(n)),
+      el("div", { class: "pe" }, quando(n), botaoZap(n, "mandar", "Mandar"))));
   }
+  const linha = (n) => cartao(n, "linha");
+
   function botaoFonte(n) {
     const link = enderecoSeguro(n.link_original);
     return link ? el("a", {
@@ -94,40 +112,40 @@
     return boas.length ? el("div", { class: "lista-fontes" }, el("b", {}, "Fontes desta matéria"),
       el("ul", {}, ...boas.map((f) => el("li", {}, el("a", { href: f.link, target: "_blank", rel: "noopener" }, f.nome))))) : null;
   }
-  const tituloLink = (n) => el("a", { class: "titulo-link", href: `/materia/${n.slug}`, onclick: (e) => {
-    if (e.ctrlKey || e.metaKey || e.shiftKey) return;
-    e.preventDefault();
-    history.pushState(null, "", `/materia/${n.slug}`);
-    abrirPeloEndereco();
-  } }, n.titulo_popular);
+  /* ---------- capa ---------- */
 
-  function cartao(n) {
-    return el("article", { class: "cartao" }, foto(n), credito(n), etiqueta(n), el("h3", {}, tituloLink(n)),
-      el("p", {}, n.resumo_simples), muda(n), cobra(n), el("div", { class: "pe" }, selo(n), el("div", { class: "acoes" }, botaoFonte(n))));
+  function manchete(n) {
+    return el("section", { class: "largura manchete", "aria-label": "Notícia principal" }, foto(n, true),
+      el("div", { class: "manchete-texto" }, chapeu(n), el("h2", {}, linkMateria(n)), el("p", { class: "resumo" }, n.resumo_simples),
+        el("div", { class: "pe" }, quando(n), botaoZap(n, "botao zap", "Mandar no WhatsApp"))));
   }
 
-  function desenharDestaque(n) {
-    const area = $("destaque");
-    area.hidden = !n;
-    if (!n) return area.replaceChildren();
-    area.replaceChildren(el("article", {},
-      el("div", { class: "conteudo" }, etiqueta(n), el("h2", {}, tituloLink(n)), el("p", { class: "resumo" }, n.resumo_simples),
-        muda(n), cobra(n), selo(n), el("div", { class: "acoes" }, botaoFonte(n)), credito(n)),
-      foto(n, true)));
+  const tituloDaFaixa = (texto) => el("h2", { class: "tarja" }, el("span", {}, texto));
+
+  function cobrancas(lista) {
+    return lista.length ? el("section", { class: "cobrancas" }, el("div", { class: "largura" },
+      el("h2", {}, "O Fiscal do Povo cobra"),
+      el("div", { class: "cobrancas-lista", tabindex: 0, role: "group", "aria-label": "Cobranças, deslize para o lado" }, ...lista.map((n) => el("article", {},
+        el("p", { class: "fala" }, n.fiscal_cobra), rota({ href: `/materia/${n.slug}` }, n.titulo_popular)))))) : null;
   }
 
-  function desenharFiltros() {
-    $("filtros").replaceChildren(...["", ...CATEGORIAS].map((c) => el("button", {
-      type: "button", "aria-pressed": String(c === categoria),
-      onclick: (e) => {
-        categoria = c; visiveis = POR_VEZ;
-        atualizarEndereco(); desenhar();
-        const ativo = $("filtros").querySelector('[aria-pressed="true"]');
-        if (e.detail === 0) ativo.focus();
-        ativo.scrollIntoView({ block: "nearest", inline: "center" });
-        if ($("noticias").getBoundingClientRect().top < 0) window.scrollTo(0, document.querySelector("main").offsetTop - 60);
-      }
-    }, c || "Todas")));
+  function bloco(c, lista) {
+    if (!lista.length) return null;
+    return el("section", { class: "bloco" }, tituloDaFaixa(c), cartao(lista[0]), ...lista.slice(1, 4).map(linha),
+      rota({ class: "ver-tudo", href: enderecoAssunto(c) }, `Ver tudo: ${NOME_CURTO[c]}`));
+  }
+
+  function capaInteira() {
+    const [principal, ...resto] = noticias;
+    const destaques = resto.slice(0, 3);
+    const demais = resto.slice(3);
+    return [
+      el("h1", { class: "so-leitor" }, "Notícias de Ouro Preto, por Marco de Araújo, Fiscal do Povo"),
+      manchete(principal),
+      el("section", { class: "largura" }, tituloDaFaixa("Destaques"), el("div", { class: "trio" }, ...destaques.map((n) => cartao(n)))),
+      cobrancas(noticias.filter((n) => n.fiscal_cobra).slice(0, 3)),
+      el("div", { class: "largura blocos" }, ...CATEGORIAS.map((c) => bloco(c, demais.filter((n) => n.categoria === c))).filter(Boolean))
+    ].filter(Boolean);
   }
 
   function filtrar() {
@@ -135,32 +153,42 @@
     return noticias.filter((n) => (!categoria || n.categoria === categoria) && palavras.every((p) => n.indice.includes(p)));
   }
 
-  function desenhar() {
-    desenharFiltros();
+  function listaFiltrada() {
     const achadas = filtrar();
-    const comDestaque = !busca && achadas.length > 0;
-    desenharDestaque(comDestaque ? achadas[0] : null);
-    const resto = comDestaque ? achadas.slice(1) : achadas;
-
-    $("titulo-lista").textContent = busca ? `Resultado para “${busca}”` : categoria || "Últimas notícias";
-    $("contagem").textContent = achadas.length ? `${achadas.length} ${achadas.length === 1 ? "notícia" : "notícias"}` : "";
-    $("lista").replaceChildren(...resto.slice(0, visiveis).map(cartao));
-    $("mais").hidden = resto.length <= visiveis;
-
-    const aviso = $("aviso");
-    aviso.hidden = achadas.length > 0;
+    const titulo = busca ? `Resultado para “${busca}”` : categoria;
+    const partes = [el("div", { class: "lista-topo" }, el("h1", {}, titulo),
+      el("p", { role: "status" }, achadas.length ? `${achadas.length} ${achadas.length === 1 ? "notícia" : "notícias"}` : ""))];
     if (!achadas.length) {
-      aviso.replaceChildren(
+      partes.push(el("div", { class: "aviso" },
         el("p", {}, busca ? "Nenhuma notícia com essas palavras. Tente uma palavra só, como o nome do bairro." : "Ainda não há notícias neste assunto."),
-        el("button", { type: "button", class: "botao botao-linha", onclick: () => {
-          busca = ""; categoria = ""; $("campo-busca").value = ""; atualizarEndereco(); desenhar();
-        } }, "Ver todas as notícias"));
+        rota({ class: "botao botao-linha", href: "/" }, "Ver todas as notícias")));
+    } else {
+      partes.push(el("div", { class: "trio" }, ...achadas.slice(0, visiveis).map((n) => cartao(n))));
+      if (achadas.length > visiveis) partes.push(el("button", { type: "button", class: "botao botao-linha mais", onclick: () => {
+        const antes = visiveis;
+        visiveis += POR_VEZ; desenharCapa();
+        $("capa").querySelectorAll(".trio .titulo-link")[antes]?.focus({ preventScroll: true });
+      } }, "Mostrar mais notícias"));
     }
+    return [el("section", { class: "largura lista-pagina" }, ...partes)];
+  }
+
+  function desenharCapa() {
+    $("capa").replaceChildren(...(categoria || busca || !noticias.length ? listaFiltrada() : capaInteira()));
+  }
+
+  function desenharAssuntos() {
+    const itens = () => ["", ...CATEGORIAS].map((c) => rota({
+      href: enderecoAssunto(c), "aria-current": !atual && !busca && c === categoria ? "page" : null
+    }, c ? NOME_CURTO[c] : "Início"));
+    $("assuntos").replaceChildren(...itens());
+    $("menu-assuntos").replaceChildren(...itens());
+    const ativo = $("assuntos").querySelector("[aria-current]");
+    if (ativo) $("assuntos").scrollLeft = ativo.offsetLeft - ($("assuntos").clientWidth - ativo.offsetWidth) / 2;
   }
 
   /* ---------- notícia aberta ---------- */
 
-  const janela = $("materia");
   const temVoz = "speechSynthesis" in window;
   const calar = () => { if (temVoz) speechSynthesis.cancel(); };
 
@@ -189,7 +217,15 @@
     else $("contador")?.addEventListener("load", contar, { once: true });
   }
 
-  /* ---------- compartilhar no Instagram ---------- */
+  /* ---------- compartilhar ---------- */
+
+  let sumir;
+  function avisar(texto) {
+    $("recado").textContent = texto;
+    clearTimeout(sumir);
+    sumir = setTimeout(() => { $("recado").textContent = ""; }, 3000);
+  }
+  const copiar = (texto) => { try { return navigator.clipboard.writeText(texto).then(() => true, () => false); } catch { return Promise.resolve(false); } };
 
   // O Instagram não deixa um site postar direto no story. No celular, abrimos o "Compartilhar" do aparelho já com a imagem pronta;
   // onde isso não existe (computador), a pessoa baixa a imagem.
@@ -280,20 +316,21 @@
     return new File([blob], `story-${n.slug}.jpg`, { type: "image/jpeg" });
   }
 
-  function areaInstagram(n) {
-    const endereco = `${location.origin}/materia/${n.slug}`;
-    const recado = el("div", { class: "insta", role: "status" });
+  function abrirFolha(...partes) {
+    $("folha").replaceChildren(...partes, el("button", { type: "button", class: "botao botao-linha", onclick: () => $("folha").close() }, "Fechar"));
+    if (!$("folha").open) $("folha").showModal();
+  }
+
+  function compartilharNoInsta(n) {
+    const endereco = enderecoDe(n);
     // A imagem fica pronta ao abrir a matéria, senão o celular bloqueia o "Compartilhar".
     const imagem = imagemDoStory(n).catch((erro) => { console.error("Imagem do story:", erro); return null; });
     let enderecoDaImagem = "";
-
-    async function compartilhar() {
-      let copia;
-      try { copia = navigator.clipboard.writeText(endereco).then(() => true, () => false); } catch { copia = false; }
+    return async () => {
+      const copia = copiar(endereco);
       const arquivo = await imagem;
-      const pelaLista = arquivo && noCelular && navigator.canShare?.({ files: [arquivo] });
       let abriu = false;
-      if (pelaLista) {
+      if (arquivo && noCelular && navigator.canShare?.({ files: [arquivo] })) {
         try { await navigator.share({ files: [arquivo] }); abriu = true; } catch (erro) { if (erro.name === "AbortError") return; }
       }
       const copiou = await copia;
@@ -308,84 +345,144 @@
       } else if (!arquivo) partes.push(el("p", {}, "Não conseguimos criar a imagem. Tire um print da matéria para postar."));
       partes.push(el("p", {}, el("b", {}, "Para o link abrir o site: "), `${copiou ? "ele já foi copiado. No" : "copie o endereço abaixo. No"} story, toque em Figurinhas, escolha Link e cole.`));
       if (!copiou) partes.push(el("textarea", { readonly: "", rows: 3, "aria-label": "Link da matéria", onfocus: (e) => e.target.select() }, endereco));
-      recado.replaceChildren(...partes);
-      recado.scrollIntoView({ block: "nearest" });
-    }
-
-    const botao = el("button", { type: "button", class: "botao botao-insta", onclick: compartilhar });
-    botao.innerHTML = ICONE_INSTAGRAM;
-    botao.append("Compartilhe no Insta");
-    return { botao, recado };
+      if (atual === n) abrirFolha(...partes);
+    };
   }
 
-  function abrirPeloEndereco() {
-    const slug = decodeURIComponent((/^#materia\/(.+)$/.exec(location.hash) || /^\/materia\/([^/]+?)(?:\.html)?\/?$/.exec(location.pathname) || [])[1] || "").replace(/-$/, "");
-    const n = slug && noticias.find((x) => x.slug === slug);
-    calar();
-    if (!n) { if (janela.open) janela.close(); return; }
-    const zap = `https://wa.me/?text=${encodeURIComponent(`${n.titulo_popular}\n${location.origin}/materia/${n.slug}`)}`;
-    const insta = areaInstagram(n);
-    janela.replaceChildren(
-      el("button", { type: "button", class: "fechar", "aria-label": "Fechar a notícia", onclick: () => janela.close() }, "×"),
-      foto(n, true),
-      el("div", { class: "corpo" }, credito(n), etiqueta(n), el("h2", { id: "materia-titulo" }, n.titulo_popular),
-        el("p", { class: "resumo" }, n.resumo_simples), textoCompleto(n), muda(n), cobra(n),
-        el("div", { class: "fonte" }, selo(n), el("div", { class: "acoes" }, botaoFonte(n),
-          el("a", { class: "botao botao-linha", href: zap, target: "_blank", rel: "noopener" }, "Mandar no WhatsApp"), insta.botao, botaoOuvir(n)), insta.recado, listaDeFontes(n))));
-    if (!janela.open) janela.showModal();
-    janela.scrollTop = 0;
-    document.title = `${n.titulo_popular} | Marco de Araújo`;
-    contarMateria(n);
+  async function copiarLink(n) {
+    if (await copiar(enderecoDe(n))) avisar("Link copiado");
+    else abrirFolha(el("p", {}, "Copie o endereço da matéria:"), el("textarea", { readonly: "", rows: 3, "aria-label": "Link da matéria", onfocus: (e) => e.target.select() }, enderecoDe(n)));
   }
+
+  function botoesDePartilha(n, noInsta, curto) {
+    const b = (classe, icone, texto, onclick) => comIcone(el("button", { type: "button", class: `botao ${classe}`, onclick }), icone, el("span", {}, texto));
+    return [
+      botaoZap(n, "botao zap", curto ? "WhatsApp" : "Mandar no WhatsApp"),
+      b("botao-insta", ICONE_INSTAGRAM, curto ? "Insta" : "Compartilhe no Insta", noInsta),
+      b("botao-linha", ICONE_COPIAR, curto ? "Copiar" : "Copiar link", () => copiarLink(n)),
+      noCelular && navigator.share ? b("botao-linha", ICONE_MAIS, curto ? "Mais" : "Outros aplicativos",
+        () => navigator.share({ title: n.titulo_popular, url: enderecoDe(n) }).catch(() => {})) : null
+    ].filter(Boolean);
+  }
+
+  function desenharMateria(n) {
+    const noInsta = compartilharNoInsta(n);
+    const mesma = noticias.filter((x) => x !== n && x.categoria === n.categoria);
+    const tambem = [...mesma, ...noticias.filter((x) => x !== n && x.categoria !== n.categoria)].slice(0, 3);
+    const tamanho = el("div", { class: "letra", role: "group", "aria-label": "Tamanho da letra" },
+      el("button", { type: "button", "data-letra-passo": "-1", "aria-label": "Diminuir a letra" }, "A−"),
+      el("button", { type: "button", "data-letra-passo": "1", "aria-label": "Aumentar a letra" }, "A+"));
+    $("materia").replaceChildren(...[
+      el("header", { class: "materia-topo" },
+        el("button", { type: "button", class: "voltar", onclick: () => (history.state?.interna ? history.back() : ir("/")) }, "‹ Voltar"),
+        chapeu(n), el("h1", { tabindex: -1 }, n.titulo_popular), el("p", { class: "resumo" }, n.resumo_simples),
+        el("p", { class: "assinatura" }, quando(n), " · Fonte: ", n.fonte_nome)),
+      el("div", { class: "partilha", role: "group", "aria-label": "Compartilhar" }, ...botoesDePartilha(n, noInsta, true)),
+      el("figure", {}, foto(n, true), n.credito_imagem ? el("figcaption", {}, n.credito_imagem) : null),
+      el("div", { class: "ferramentas" }, botaoOuvir(n), tamanho),
+      textoCompleto(n),
+      n.o_que_muda_na_sua_vida ? el("section", { class: "muda" }, el("h2", {}, "O que muda na sua vida"), el("p", {}, n.o_que_muda_na_sua_vida)) : null,
+      n.fiscal_cobra ? el("section", { class: "cobra" }, el("h2", {}, "O Fiscal do Povo cobra"), el("p", {}, n.fiscal_cobra)) : null,
+      el("section", { class: "passe" }, el("h2", {}, "Passe adiante"), el("p", {}, "Mande para quem também precisa saber."),
+        el("div", { class: "acoes" }, ...botoesDePartilha(n, noInsta, false))),
+      el("section", { class: "fonte" }, botaoFonte(n), listaDeFontes(n)),
+      el("section", { class: "tambem" }, tituloDaFaixa("Leia também"), ...tambem.map(linha))
+    ].filter(Boolean));
+    mudarLetra(0);
+  }
+
+  /* ---------- navegação ---------- */
+
   const tituloDoSite = "Marco de Araújo, Fiscal do Povo | Ouro Preto Hoje";
-  janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); });
-  janela.addEventListener("close", () => {
+  if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+
+  function abrirEndereco(altura = 0) {
+    const slug = decodeURIComponent((/^#materia\/(.+)$/.exec(location.hash) || /^\/materia\/([^/]+?)(?:\.html)?\/?$/.exec(location.pathname) || [])[1] || "").replace(/-$/, "");
+    const q = new URLSearchParams(location.search);
     calar();
-    document.title = tituloDoSite;
-    if (location.hash.startsWith("#materia/") || location.pathname.startsWith("/materia/")) atualizarEndereco();
+    atual = (slug && noticias.find((x) => x.slug === slug)) || null;
+    if (slug && !atual) history.replaceState(null, "", "/");
+    categoria = CATEGORIAS.includes(q.get("assunto")) ? q.get("assunto") : "";
+    busca = q.get("busca") || "";
+    if (document.activeElement !== $("campo-busca")) $("campo-busca").value = busca;
+    if (busca) mostrarBusca(true);
+    $("capa").hidden = !!atual;
+    $("materia").hidden = !atual;
+    document.body.classList.toggle("lendo", !!atual);
+    if (atual) desenharMateria(atual); else desenharCapa();
+    desenharAssuntos();
+    document.title = atual ? `${atual.titulo_popular} | Marco de Araújo` : tituloDoSite;
+    window.scrollTo({ top: altura, behavior: "instant" });
+    if (atual) contarMateria(atual);
+  }
+
+  function ir(endereco) {
+    history.replaceState({ ...history.state, altura: scrollY }, "");
+    history.pushState({ interna: true }, "", endereco);
+    visiveis = POR_VEZ;
+    if (!endereco.includes("busca=")) mostrarBusca(false);
+    abrirEndereco();
+    if (atual) $("materia").querySelector("h1").focus({ preventScroll: true });
+  }
+
+  document.addEventListener("click", (e) => {
+    const link = e.target.closest("a[data-rota]");
+    if (link && e.button === 0 && !(e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) && noticias.length) {
+      e.preventDefault();
+      if ($("menu").open) $("menu").close();
+      ir(link.getAttribute("href"));
+    }
+    const passo = e.target.closest("[data-letra-passo]");
+    if (passo) mudarLetra(Number(passo.dataset.letraPasso));
   });
-  window.addEventListener("popstate", abrirPeloEndereco);
+  window.addEventListener("popstate", (e) => {
+    if (location.hash && !location.hash.startsWith("#materia/")) return;
+    abrirEndereco(e.state?.altura || 0);
+  });
   window.addEventListener("pagehide", calar);
 
-  /* ---------- endereço, busca e letra ---------- */
+  /* ---------- menu, busca e letra ---------- */
 
-  function atualizarEndereco() {
-    const q = new URLSearchParams();
-    if (categoria) q.set("assunto", categoria);
-    if (busca) q.set("busca", busca);
-    history.replaceState(null, "", "/" + (q.size ? `?${q}` : ""));
+  $("abrir-menu").addEventListener("click", () => $("menu").showModal());
+  for (const d of [$("menu"), $("folha")]) d.addEventListener("click", (e) => { if (e.target === d || e.target.closest("[data-fechar]")) d.close(); });
+  for (const b of document.querySelectorAll("[data-ir]")) b.addEventListener("click", () => { $("menu").close(); $(b.dataset.ir).scrollIntoView(); });
+  $("ao-topo").addEventListener("click", () => window.scrollTo(0, 0));
+
+  function mostrarBusca(sim) {
+    $("busca").hidden = !sim;
+    $("abrir-busca").setAttribute("aria-expanded", String(sim));
   }
+  $("abrir-busca").addEventListener("click", () => {
+    mostrarBusca($("busca").hidden);
+    if (!$("busca").hidden) $("campo-busca").focus();
+  });
   let espera;
   function procurar() {
     clearTimeout(espera);
-    busca = $("campo-busca").value.trim();
+    const texto = $("campo-busca").value.trim();
+    if (texto === busca && !atual) return;
+    const endereco = texto ? `/?busca=${encodeURIComponent(texto)}` : "/";
+    // Uma busca só ocupa um passo no "voltar" do celular.
+    if (busca && !atual) history.replaceState(history.state, "", endereco);
+    else { history.replaceState({ ...history.state, altura: scrollY }, ""); history.pushState({ interna: true }, "", endereco); }
     visiveis = POR_VEZ;
-    atualizarEndereco(); desenhar();
+    abrirEndereco();
   }
-  $("campo-busca").addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(procurar, 160); });
-  $("busca").addEventListener("submit", (e) => { e.preventDefault(); procurar(); $("campo-busca").blur(); $("noticias").scrollIntoView(); });
-  $("mais").addEventListener("click", () => {
-    const antes = $("lista").children.length;
-    visiveis += POR_VEZ; desenhar();
-    $("lista").children[antes]?.querySelector("a").focus();
-  });
+  $("campo-busca").addEventListener("input", () => { clearTimeout(espera); espera = setTimeout(procurar, 250); });
+  $("busca").addEventListener("submit", (e) => { e.preventDefault(); procurar(); $("campo-busca").blur(); });
 
   let letra = 0;
   try { letra = Number(localStorage.getItem("letra")) || 0; } catch { /* navegação privada */ }
   function mudarLetra(passo) {
     letra = Math.min(2, Math.max(0, letra + passo));
     document.documentElement.dataset.letra = letra;
-    $("letra-menor").disabled = letra === 0;
-    $("letra-maior").disabled = letra === 2;
+    for (const b of document.querySelectorAll("[data-letra-passo]")) b.disabled = letra === (b.dataset.letraPasso === "1" ? 2 : 0);
     try { localStorage.setItem("letra", letra); } catch { /* navegação privada */ }
   }
-  $("letra-menor").addEventListener("click", () => mudarLetra(-1));
-  $("letra-maior").addEventListener("click", () => mudarLetra(1));
   mudarLetra(0);
 
-  /* ---------- rodapé ---------- */
-
   $("direitos").textContent = `© ${new Date().getFullYear()} Marco de Araújo`;
+  $("hoje").textContent = new Date().toLocaleDateString("pt-BR", { weekday: "long", day: "numeric", month: "long" });
 
   /* ---------- começo ---------- */
 
@@ -399,24 +496,19 @@
       .sort((a, b) => String(b.data).localeCompare(String(a.data)));
   }
 
-  const inicio = new URLSearchParams(location.search);
-  if (CATEGORIAS.includes(inicio.get("assunto"))) categoria = inicio.get("assunto");
-  busca = inicio.get("busca") || "";
-  $("campo-busca").value = busca;
-  desenharFiltros();
+  desenharAssuntos();
 
-  // Quem volta a uma aba aberta há mais de 10 minutos recebe a página atualizada.
+  // Quem volta a uma aba aberta há mais de 10 minutos recebe a página atualizada, menos no meio de uma leitura.
   const abertaEm = Date.now();
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && Date.now() - abertaEm > 600000 && !document.querySelector("dialog[open]")) location.reload();
+    if (!document.hidden && Date.now() - abertaEm > 600000 && !atual && !document.querySelector("dialog[open]")) location.reload();
   });
 
   fetch(CONFIG.arquivoDeNoticias || "/noticias_ouro_preto.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(`Erro ${r.status}`); return r.json(); })
     .then((dados) => {
       noticias = preparar(Array.isArray(dados) ? dados : dados.noticias || []);
-      desenhar();
-      abrirPeloEndereco();
+      abrirEndereco(history.state?.altura || 0);
     })
     .catch((erro) => {
       console.error("Não foi possível ler as notícias:", erro);
