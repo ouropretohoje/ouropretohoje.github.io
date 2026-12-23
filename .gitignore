@@ -3,3 +3,5 @@ __pycache__/
 .env
 *.tmp
 dados/coleta.json
+# Páginas criadas na publicação
+public/materia/

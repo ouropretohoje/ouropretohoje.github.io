@@ -1,6 +1,6 @@
 // Ajustes do site. Edite só o que está entre aspas.
 window.CONFIG = {
-  arquivoDeNoticias: "noticias_ouro_preto.json",
+  arquivoDeNoticias: "/noticias_ouro_preto.json",
   noticiasPorVez: 9,
 
   // Contatos: o que ficar vazio ("") não aparece no site.

@@ -4,7 +4,7 @@ name: Publicar no GitHub Pages
 on:
   push:
     branches: [main]
-    paths: ["public/**", ".github/workflows/publicar_site.yml"]
+    paths: ["public/**", "scripts/paginas_das_materias.py", ".github/workflows/publicar_site.yml"]
   workflow_run:
     # O envio feito pelo robô não dispara "push", por isso o site é publicado quando ele termina.
     workflows: ["Atualização diária das notícias"]
@@ -39,6 +39,12 @@ jobs:
         run: sed -i "s|content=\"images/compartilhar.png\"|content=\"$ENDERECO/images/compartilhar.png\"|" public/index.html
       - name: Fazer o navegador buscar sempre a versão nova
         run: sed -i -E "s#(css/estilo\.css|js/config\.js|js/app\.js)\"#\1?v=${GITHUB_SHA::8}\"#g" public/index.html public/fotos.html
+      - name: Criar a página de cada matéria, com o título e a foto dela
+        env:
+          ENDERECO: ${{ steps.pages.outputs.base_url }}
+        run: |
+          pip install --quiet --disable-pip-version-check pillow
+          python scripts/paginas_das_materias.py "$ENDERECO"
       - uses: actions/upload-pages-artifact@v5
         with:
           path: public

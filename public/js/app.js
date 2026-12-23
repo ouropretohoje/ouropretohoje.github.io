@@ -2,7 +2,7 @@
 {
   const CONFIG = window.CONFIG || {};
   const CATEGORIAS = ["Prefeitura e Obras", "Câmara e Leis", "Diário Oficial Resumido", "Acontece na Cidade"];
-  const CAPA_PADRAO = "images/capas/geral.svg";
+  const CAPA_PADRAO = "/images/capas/geral.svg";
   const POR_VEZ = CONFIG.noticiasPorVez || 9;
   const $ = (id) => document.getElementById(id);
 
@@ -27,8 +27,9 @@
 
   const semAcento = (t) => String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const enderecoSeguro = (u) => (/^https?:\/\//i.test(u || "") ? u : "");
-  const imagemSegura = (u) => (/^(https:\/\/|\/?images\/)/i.test(u || "") ? u.replace(/^\/images/, "images") : CAPA_PADRAO);
-  const criarSlug = (n) => `${n.data}-${semAcento(n.titulo_popular).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70)}`;
+  const imagemSegura = (u) => (/^(https:\/\/|\/?images\/)/i.test(u || "") ? u.replace(/^images/, "/images") : CAPA_PADRAO);
+  // Cada matéria tem a sua página (/materia/nome), criada por scripts/paginas_das_materias.py. Se mudar o slug aqui, mude lá também.
+  const criarSlug = (n) => `${n.data}-${semAcento(n.titulo_popular).replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 70).replace(/-$/, "")}`;
 
   function dataLocal(texto) {
     const p = /^(\d{4})-(\d{2})-(\d{2})/.exec(texto || "");
@@ -92,10 +93,10 @@
     return boas.length ? el("div", { class: "lista-fontes" }, el("b", {}, "Fontes desta matéria"),
       el("ul", {}, ...boas.map((f) => el("li", {}, el("a", { href: f.link, target: "_blank", rel: "noopener" }, f.nome))))) : null;
   }
-  const tituloLink = (n) => el("a", { class: "titulo-link", href: `#materia/${n.slug}`, onclick: (e) => {
+  const tituloLink = (n) => el("a", { class: "titulo-link", href: `/materia/${n.slug}`, onclick: (e) => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return;
     e.preventDefault();
-    history.pushState(null, "", `#materia/${n.slug}`);
+    history.pushState(null, "", `/materia/${n.slug}`);
     abrirPeloEndereco();
   } }, n.titulo_popular);
 
@@ -178,18 +179,21 @@
   }
 
   // Conta a matéria aberta no contador de visitas. Se ele falhar ou for bloqueado, o site segue normal.
+  // Quem chega direto na página da matéria já é contado pela própria página.
+  let jaContada = location.pathname;
   function contarMateria(n) {
+    if (jaContada === `/materia/${n.slug}`) { jaContada = ""; return; }
     const contar = () => window.goatcounter?.count?.({ path: `/materia/${n.slug}`, title: n.titulo_popular });
     if (window.goatcounter?.count) contar();
     else $("contador")?.addEventListener("load", contar, { once: true });
   }
 
   function abrirPeloEndereco() {
-    const slug = decodeURIComponent((/^#materia\/(.+)$/.exec(location.hash) || [])[1] || "");
+    const slug = decodeURIComponent((/^#materia\/(.+)$/.exec(location.hash) || /^\/materia\/([^/]+?)(?:\.html)?\/?$/.exec(location.pathname) || [])[1] || "").replace(/-$/, "");
     const n = slug && noticias.find((x) => x.slug === slug);
     calar();
     if (!n) { if (janela.open) janela.close(); return; }
-    const zap = `https://wa.me/?text=${encodeURIComponent(`${n.titulo_popular}\n${location.href}`)}`;
+    const zap = `https://wa.me/?text=${encodeURIComponent(`${n.titulo_popular}\n${location.origin}/materia/${n.slug}`)}`;
     janela.replaceChildren(
       el("button", { type: "button", class: "fechar", "aria-label": "Fechar a notícia", onclick: () => janela.close() }, "×"),
       foto(n, true),
@@ -202,14 +206,12 @@
     document.title = `${n.titulo_popular} | Marco de Araújo`;
     contarMateria(n);
   }
-  const tituloDoSite = document.title;
+  const tituloDoSite = "Marco de Araújo, Fiscal do Povo | Ouro Preto Hoje";
   janela.addEventListener("click", (e) => { if (e.target === janela) janela.close(); });
   janela.addEventListener("close", () => {
     calar();
     document.title = tituloDoSite;
-    if (location.hash.startsWith("#materia/")) {
-      history.replaceState(null, "", location.pathname + location.search);
-    }
+    if (location.hash.startsWith("#materia/") || location.pathname.startsWith("/materia/")) atualizarEndereco();
   });
   window.addEventListener("popstate", abrirPeloEndereco);
   window.addEventListener("pagehide", calar);
@@ -220,7 +222,7 @@
     const q = new URLSearchParams();
     if (categoria) q.set("assunto", categoria);
     if (busca) q.set("busca", busca);
-    history.replaceState(null, "", location.pathname + (q.size ? `?${q}` : ""));
+    history.replaceState(null, "", "/" + (q.size ? `?${q}` : ""));
   }
   let espera;
   function procurar() {
@@ -287,7 +289,7 @@
     if (!document.hidden && Date.now() - abertaEm > 600000 && !document.querySelector("dialog[open]")) location.reload();
   });
 
-  fetch(CONFIG.arquivoDeNoticias || "noticias_ouro_preto.json", { cache: "no-cache" })
+  fetch(CONFIG.arquivoDeNoticias || "/noticias_ouro_preto.json", { cache: "no-cache" })
     .then((r) => { if (!r.ok) throw new Error(`Erro ${r.status}`); return r.json(); })
     .then((dados) => {
       noticias = preparar(Array.isArray(dados) ? dados : dados.noticias || []);
