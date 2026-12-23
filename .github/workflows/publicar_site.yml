@@ -26,7 +26,7 @@ jobs:
     timeout-minutes: 10
     environment:
       name: github-pages
-      url: ${{ steps.envio.outputs.page_url }}
+      url: ${{ steps.envio.outputs.page_url || steps.envio2.outputs.page_url }}
     steps:
       - uses: actions/checkout@v7
         with:
@@ -49,4 +49,11 @@ jobs:
         with:
           path: public
       - id: envio
+        uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # Às vezes o GitHub demora a achar o pacote recém-enviado: espera e tenta de novo.
+      - if: steps.envio.outcome == 'failure'
+        run: sleep 20
+      - id: envio2
+        if: steps.envio.outcome == 'failure'
         uses: actions/deploy-pages@v5
