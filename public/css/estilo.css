@@ -49,12 +49,19 @@ main { min-height: 100vh; outline: 0; }
 .fale svg { width: 22px; height: 22px; flex: none; }
 .topo { position: sticky; top: 0; z-index: 5; background: #fff; box-shadow: 0 1px 0 var(--linha), 0 4px 14px rgb(20 33 58 / .07); }
 .topo-linha { display: flex; align-items: center; justify-content: space-between; min-height: 60px; padding-inline: 6px; }
+/* Foto de Ouro Preto atrás do logo. O véu branco e o contorno mantêm o logo legível. */
+.topo { background: linear-gradient(rgb(255 255 255 / .18), rgb(255 255 255 / .18)), url("/images/marca/topo-ouro-preto.webp") 62% 31% / cover no-repeat #fff; }
+.topo .marca img { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 2px #fff) drop-shadow(0 0 3px #fff) drop-shadow(0 0 7px #fff); }
+/* Espaço acima do logo para a cidade aparecer. Some ao rolar a página. */
+.topo-linha { padding-top: var(--vista); transition: padding .18s linear; }
+.topo .icone { border-radius: 50%; background: rgb(255 255 255 / .9); }
+.topo .assuntos { background: #fff; }
 .icone { flex: none; display: grid; place-items: center; width: 48px; height: 48px; padding: 0; border: 0; background: none; }
 .icone svg { width: 27px; fill: none; stroke: var(--azul); stroke-width: 2.6; stroke-linecap: round; }
 /* O kit pede no mínimo 140px de largura e 8% de respiro. */
-.topo { --grande: min(260px, (100vw - 109px) / 1.16); --pequeno: 160px; --logo: var(--grande); transition: margin-bottom .18s linear; }
+.topo { --grande: min(260px, (100vw - 109px) / 1.16); --pequeno: 160px; --logo: var(--grande); --vista: 36px; transition: margin-bottom .18s linear; }
 /* Ao rolar, o logo diminui para sobrar tela. A margem devolve a altura perdida e a página não pula. */
-.topo.compacto { --logo: var(--pequeno); margin-bottom: calc((var(--grande) - var(--pequeno)) * .52); }
+.topo.compacto { --logo: var(--pequeno); --vista: 0px; margin-bottom: calc((var(--grande) - var(--pequeno)) * .52 + 36px); }
 .marca { display: block; padding: calc(var(--logo, 200px) * .08); transition: padding .18s linear; }
 .marca img { width: var(--logo, 200px); height: auto; aspect-ratio: 1000 / 360; transition: width .18s linear; }
 .busca { padding-bottom: 10px; }
@@ -254,7 +261,7 @@ main { min-height: 100vh; outline: 0; }
   .rodape-linha { display: flex; justify-content: space-between; align-items: center; }
   .folha { margin: auto; border-radius: 14px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .topo, .marca, .marca img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .topo, .topo-linha, .marca, .marca img { transition: none; } }
 @media print { .faixa, .assuntos, .partilha, .passe, .ferramentas, .tambem { display: none; } .topo { position: static; } }
 
 /* créditos das fotos */
