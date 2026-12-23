@@ -1,5 +1,75 @@
 [
   {
+    "titulo_popular": "Acaba o prazo para pagar cooperados do transporte, e não há confirmação do pagamento",
+    "resumo_simples": "A promessa era pagar um mês atrasado até 23 de dezembro. Até a publicação desta matéria, não encontramos nenhum aviso de que o dinheiro caiu na conta dos trabalhadores, nem de que o prazo mudou.",
+    "texto_completo": [
+      "## O que foi prometido",
+      "Em 3 de dezembro, o presidente da Câmara, Vantuir Silva, anunciou que os cooperados do transporte da Prefeitura receberiam um mês atrasado até o dia 23. O dinheiro viria da sobra do orçamento da Câmara, em acordo com o prefeito Angelo Oswaldo.",
+      "Vantuir também deixou claro quem deve pagar: a responsabilidade é toda da Prefeitura.",
+      "O prazo chegou. Procuramos nos portais da região, no site da Prefeitura e no Diário Oficial publicado até 22 de dezembro. Não achamos confirmação do pagamento. Isso não prova que ele deixou de ser feito: o dinheiro pode ter saído sem divulgação. Mas quem trabalhou merece uma resposta clara.",
+      "## Atraso que vem de longe",
+      "Neste ano, o vereador Wemerson Titão leu na Câmara o relato de um motorista do transporte de alunos da APAE: \"em 2026 não tive nenhum salário, não tenho condições de rodar\". As famílias temiam ficar sem o transporte.",
+      "Em agosto, o vereador Renato Zoroastro cobrou explicações da CSTB, cooperativa que presta o serviço. Pediu os valores atrasados e uma data para pagar. \"O salário não chega, mas as contas chegam\", disse.",
+      "Em setembro, a Câmara aprovou outro pedido dele, desta vez à Prefeitura. O documento falava em pendências de até 100 dias com prestadores de serviços e cooperados. Entre eles estão motoristas que levam pacientes para hemodiálise e tratamento de câncer.",
+      "Em outubro, o vereador Alex Brito pediu que a Câmara antecipasse a devolução da sobra, para ajudar a pagar os atrasados.",
+      "## O que ninguém explicou",
+      "As reportagens não informam o tamanho da dívida, qual mês seria pago nem quanto a Câmara devolveu. Também não trazem resposta da Prefeitura ou da CSTB. E o acordo fala em um mês. Se houver outros atrasados, falta dizer quando serão pagos.",
+      "## Contratos de milhões",
+      "Segundo o Mais Minas, a Prefeitura publicou em 2026 três renovações de contrato com a CSTB, que somam R$ 55,5 milhões. Esse é o valor previsto para 12 meses de cada contrato, e não o que já foi pago. Uma delas, de R$ 21,72 milhões, vence em 26 de dezembro.",
+      "Em junho, o Tribunal de Contas de Minas multou três pessoas que ocupavam cargos na Prefeitura, por causa de um contrato de 2022 com a mesma cooperativa, para o transporte escolar. Para o Tribunal, faltou fiscalização. Cabia recurso.",
+      "## Não é só com os cooperados",
+      "Em novembro, a Rota Real, que opera os ônibus da cidade, disse que a Prefeitura devia os repasses de junho, setembro e outubro. A passagem poderia ir de R$ 2 para R$ 6,20. No dia 3 de dezembro, o prefeito anunciou um acordo e a tarifa ficou em R$ 2.",
+      "O site ainda não ouviu a Prefeitura, a Câmara nem a CSTB. Se o pagamento for confirmado, ou se quiserem responder, esta matéria será atualizada."
+    ],
+    "o_que_muda_na_sua_vida": "Esses motoristas atendem serviços da Prefeitura, como levar pacientes e alunos. Sem receber, eles podem não ter como abastecer o carro. Se você é cooperado, confira a sua conta. A Câmara prometeu mostrar até 31 de dezembro quanto devolveu à Prefeitura.",
+    "fiscal_cobra": "Quem trabalhou tem que receber. E não pode depender da sobra da Câmara para passar o Natal com dinheiro no bolso. O prefeito Angelo Oswaldo precisa responder hoje: o pagamento foi feito? Quanto a Prefeitura ainda deve? Quais meses estão atrasados e quando serão pagos? Se o dinheiro foi repassado à cooperativa, a CSTB precisa mostrar para onde ele foi.",
+    "categoria": "Prefeitura e Obras",
+    "data": "2026-12-23",
+    "fonte_nome": "Mais Minas e Jornal Voz Ativa",
+    "link_original": "https://maisminas.com.br/noticias-de-ouro-preto/cooperados-do-transporte-da-prefeitura-de-ouro-preto-devem-receber-um-mes-atrasado-ate-23-de-dezembro-com-sobra-da-camara/",
+    "fontes": [
+      {
+        "nome": "Mais Minas, 05/12/2026: promessa de pagamento e contratos com a CSTB",
+        "link": "https://maisminas.com.br/noticias-de-ouro-preto/cooperados-do-transporte-da-prefeitura-de-ouro-preto-devem-receber-um-mes-atrasado-ate-23-de-dezembro-com-sobra-da-camara/"
+      },
+      {
+        "nome": "Jornal Voz Ativa, 04/12/2026: Câmara antecipa devolução de recursos",
+        "link": "https://jornalvozativa.com/politica/camara-ouro-preto-antecipa-devolucao-recursos-pagamento-transporte/"
+      },
+      {
+        "nome": "Câmara de Ouro Preto: devolução e negociação do pagamento",
+        "link": "https://cmop.mg.gov.br/camara-municipal-de-ouro-preto-devolve-recursos-e-negocia-parte-do-pagamento-de-cooperados-do-transporte-da-prefeitura/"
+      },
+      {
+        "nome": "Jornal Geraes, 30/10/2026: pedido de Alex Brito",
+        "link": "https://jornalgeraes.com.br/pagamentos-atrasados-cooperados-ouro-preto/"
+      },
+      {
+        "nome": "Jornal Geraes, 10/09/2026: atrasos de até 100 dias",
+        "link": "https://jornalgeraes.com.br/atraso-de-pagamentos-ouro-preto-renato-zoroastro/"
+      },
+      {
+        "nome": "Jornal Geraes, 21/08/2026: perguntas de Renato Zoroastro à CSTB",
+        "link": "https://jornalgeraes.com.br/renato-zoroastro-pagamentos-cstb-transporte-ouro-preto/"
+      },
+      {
+        "nome": "O Liberal: transporte dos alunos da APAE",
+        "link": "https://oliberalinconfidentes.com.br/ouro-preto/camara-de-ouro-preto-solicita-informacoes-acerca-da-situacao-do-transporte-dos-alunos-atendidos-pela-apae/"
+      },
+      {
+        "nome": "Tribunal de Contas de Minas, 19/06/2026: multas no contrato do transporte escolar",
+        "link": "https://www.tce.mg.gov.br/TCE-multa-responsaveis-por-contrato-de-transporte-escolar-em-Ouro-Preto-.html/Noticia/1111628937"
+      },
+      {
+        "nome": "Jornal Geraes, 03/12/2026: acordo sobre a passagem de ônibus",
+        "link": "https://jornalgeraes.com.br/passagem-de-onibus-em-ouro-preto/"
+      }
+    ],
+    "url_imagem": "images/materias/vantuir-silva-e-alex-brito.webp",
+    "foto_inteira": true,
+    "credito_imagem": "Vantuir Silva, à esquerda, e Alex Brito, sentado no lugar de Renato Zoroastro, na reunião de 3 de dezembro. Foto: Câmara Municipal de Ouro Preto"
+  },
+  {
     "titulo_popular": "Sepres soma R$ 36,7 milhões em contratos de restauro sem licitação em Ouro Preto",
     "resumo_simples": "A Prefeitura escolheu a mesma empresa cinco vezes, sem licitação, para restaurar quatro igrejas e uma capela: R$ 28,37 milhões. A Câmara contratou a Sepres para mais uma obra, de R$ 8,36 milhões, também sem licitação.",
     "texto_completo": [
