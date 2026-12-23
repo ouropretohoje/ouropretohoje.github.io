@@ -17,7 +17,7 @@ ouro-preto-hoje/
 │   ├── 404.html
 │   ├── noticias_ouro_preto.json   as notícias
 │   ├── css/estilo.css             cores e letras
-│   ├── js/config.js               seus contatos (edite aqui)
+│   ├── js/config.js               ajustes da lista de notícias
 │   ├── js/app.js                  funcionamento do site
 │   └── images/                    marca, capas ilustradas e fotos
 ├── scripts/                       o robô

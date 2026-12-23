@@ -64,7 +64,8 @@
       loading: urgente ? "eager" : "lazy", decoding: "async", referrerpolicy: "no-referrer",
       onerror: () => { if (!img.src.endsWith(CAPA_PADRAO)) img.src = CAPA_PADRAO; }
     });
-    return el("div", { class: "foto" }, img);
+    // "foto_inteira": para montagens, que não podem ser cortadas no destaque.
+    return el("div", { class: n.foto_inteira ? "foto inteira" : "foto" }, img);
   }
   const etiqueta = (n) => el("p", { class: "etiqueta" }, el("b", {}, n.categoria), el("time", { datetime: n.data }, dataBonita(n.data)));
   const credito = (n) => (n.credito_imagem ? el("p", { class: "credito" }, n.credito_imagem) : null);
@@ -252,18 +253,9 @@
   $("letra-maior").addEventListener("click", () => mudarLetra(1));
   mudarLetra(0);
 
-  /* ---------- rodapé e contatos ---------- */
+  /* ---------- rodapé ---------- */
 
   $("direitos").textContent = `© ${new Date().getFullYear()} Marco de Araújo`;
-  const contatos = [
-    CONFIG.instagram && ["Instagram", CONFIG.instagram],
-    CONFIG.whatsapp && ["WhatsApp", `https://wa.me/${String(CONFIG.whatsapp).replace(/\D/g, "")}`],
-    CONFIG.email && ["E-mail", `mailto:${CONFIG.email}`]
-  ].filter(Boolean);
-  if (contatos.length) {
-    $("contatos").hidden = false;
-    $("contatos").append(...contatos.map(([nome, link]) => el("a", { class: "botao botao-linha", href: link, rel: "noopener" }, nome)));
-  }
 
   /* ---------- começo ---------- */
 
