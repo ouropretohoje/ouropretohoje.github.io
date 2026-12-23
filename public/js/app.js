@@ -255,11 +255,11 @@
   // Desenha a imagem do story (1080x1920): marca, foto, título, subtítulo e endereço do site.
   async function imagemDoStory(n) {
     const [marca, retrato] = await Promise.all([
-      carregarImagem("/images/marca-marco-de-araujo.webp"),
+      carregarImagem("/images/marca/logo-horizontal.webp"),
       carregarImagem(imagemSegura(n.url_imagem)).catch(() => carregarImagem(CAPA_PADRAO)),
-      document.fonts?.load('800 60px "Plus Jakarta Sans"', "Aã").catch(() => null),
-      document.fonts?.load('400 32px "Work Sans"', "Aã").catch(() => null),
-      document.fonts?.load('700 32px "Work Sans"', "Aã").catch(() => null)
+      document.fonts?.load('400 60px Anton', "Aã").catch(() => null),
+      document.fonts?.load('400 32px Archivo', "Aã").catch(() => null),
+      document.fonts?.load('700 32px Archivo', "Aã").catch(() => null)
     ]);
     const L = 1080, A = 1920, M = 70, FOTO = 608, PE = 360;
     const tela = el("canvas", { width: L, height: A });
@@ -267,7 +267,7 @@
     c.fillStyle = "#fff"; c.fillRect(0, 0, L, A);
 
     // O alto e o pé ficam livres: o Instagram cobre essas partes com os botões dele.
-    const lm = 580, am = lm * marca.height / marca.width;
+    const lm = 430, am = lm * marca.height / marca.width;
     let y = 190;
     c.drawImage(marca, (L - lm) / 2, y, lm, am);
     y += am + 36;
@@ -276,25 +276,25 @@
     const lf = L / escala, af = FOTO / escala;
     c.drawImage(retrato, (retrato.width - lf) / 2, (retrato.height - af) / 2, lf, af, 0, y, L, FOTO);
     y += FOTO;
-    c.fillStyle = "#B3261E"; c.fillRect(0, y, L, 10);
+    c.fillStyle = "#D0211C"; c.fillRect(0, y, L, 10);
     y += 14;
 
     if (n.credito_imagem) {
-      c.font = '400 20px "Work Sans", Arial, sans-serif'; c.fillStyle = "#4A5870";
+      c.font = '400 20px Archivo, Arial, sans-serif'; c.fillStyle = "#4A5870";
       for (const linha of quebrarLinhas(c, n.credito_imagem, L - 2 * M).slice(0, 3)) { y += 25; c.fillText(linha, M, y); }
     }
     y += 18;
 
     // Diminui as letras até o título e o subtítulo caberem inteiros acima do pé.
-    const fonteTitulo = (t) => `800 ${t}px "Plus Jakarta Sans", Arial, sans-serif`;
-    const fonteSub = (t) => `400 ${t}px "Work Sans", Arial, sans-serif`;
-    let t = 66, sub, titulo, sobra;
+    const fonteTitulo = (t) => `400 ${t}px Anton, "Arial Narrow", sans-serif`;
+    const fonteSub = (t) => `400 ${t}px Archivo, Arial, sans-serif`;
+    let t = 84, sub, titulo, sobra;
     do {
       t -= 2;
-      sub = Math.max(26, Math.round(t * .58));
+      sub = Math.max(26, Math.min(38, Math.round(t * .5)));
       c.font = fonteTitulo(t); titulo = quebrarLinhas(c, n.titulo_popular, L - 2 * M);
       c.font = fonteSub(sub); sobra = quebrarLinhas(c, n.resumo_simples, L - 2 * M);
-    } while (t > 40 && y + titulo.length * t * 1.12 + 20 + sobra.length * sub * 1.32 > A - PE - 30);
+    } while (t > 44 && y + titulo.length * t * 1.12 + 20 + sobra.length * sub * 1.32 > A - PE - 30);
     const cabem = Math.max(1, Math.floor((A - PE - 30 - y - titulo.length * t * 1.12 - 20) / (sub * 1.32)));
     if (sobra.length > cabem) { sobra = sobra.slice(0, cabem); sobra[cabem - 1] = sobra[cabem - 1].replace(/[\s.,;:]*\S*$/, "…"); }
 
@@ -304,12 +304,12 @@
     c.fillStyle = "#33415C"; c.font = fonteSub(sub);
     for (const linha of sobra) { y += sub * 1.32; c.fillText(linha, M, y); }
 
-    c.fillStyle = "#1F3B5E"; c.fillRect(0, A - PE, L, PE);
+    c.fillStyle = "#12418F"; c.fillRect(0, A - PE, L, PE);
     c.fillStyle = "#fff"; c.textAlign = "center";
-    c.font = '700 36px "Work Sans", Arial, sans-serif';
+    c.font = '700 36px Archivo, Arial, sans-serif';
     c.fillText("Leia a matéria completa em", L / 2, A - PE + 60);
-    c.font = '800 48px "Plus Jakarta Sans", Arial, sans-serif';
-    c.fillText("marcodearaujo.com.br", L / 2, A - PE + 118);
+    c.font = '400 58px Anton, "Arial Narrow", sans-serif';
+    c.fillText("marcodearaujo.com.br", L / 2, A - PE + 128);
 
     const blob = await new Promise((certo) => tela.toBlob(certo, "image/jpeg", 0.92));
     if (!blob) throw new Error("A imagem não foi criada");

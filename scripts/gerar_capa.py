@@ -11,7 +11,7 @@ from pathlib import Path
 
 PASTA = Path(__file__).resolve().parent.parent / "public" / "images" / "capas"
 
-MARINHO, TINTA, VERMELHO, VINHO = "#1F3B5E", "#14213A", "#B3261E", "#8A1B15"
+MARINHO, TINTA, VERMELHO, VINHO = "#12418F", "#14213A", "#D0211C", "#8A1B15"
 CLARO, MEDIO, NEVOA, BRANCO, LUZ = "#DCE7F2", "#7F9CBC", "#B4C8DC", "#FFFFFF", "#FFD98A"
 
 
