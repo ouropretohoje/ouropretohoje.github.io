@@ -5,6 +5,7 @@ próprio endereço, sem rodar o JavaScript. Por isso cada matéria precisa da su
 página: public/materia/<nome>.html, publicada como /materia/<nome>.
 Roda na publicação (publicar_site.yml). Uso: python scripts/paginas_das_materias.py https://marcodearaujo.com.br
 """
+import hashlib
 import html
 import json
 import re
@@ -34,7 +35,9 @@ def imagem_para_compartilhar(n, slug, pasta):
         return None
     with Image.open(arquivo) as foto:
         ImageOps.fit(foto.convert("RGB"), TAMANHO, Image.LANCZOS).save(pasta / f"{slug}.jpg", quality=84, optimize=True)
-    return f"/materia/{slug}.jpg"
+    # Quando a imagem muda, o endereço muda junto, e os aplicativos buscam a nova.
+    versao = hashlib.md5((pasta / f"{slug}.jpg").read_bytes()).hexdigest()[:8]
+    return f"/materia/{slug}.jpg?v={versao}"
 
 
 def trocar(pagina, padrao, novo):

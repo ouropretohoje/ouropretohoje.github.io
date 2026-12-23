@@ -313,7 +313,17 @@
     if (sobra.length > cabem) { sobra = sobra.slice(0, cabem); sobra[cabem - 1] = sobra[cabem - 1].replace(/[\s.,;:]*\S*$/, "…"); }
 
     c.fillStyle = "#14213A"; c.font = fonteTitulo(t);
-    for (const linha of titulo) { y += t * 1.12; c.fillText(linha, M, y); }
+    for (const linha of titulo) {
+      y += t * 1.12;
+      const d = n.destaque_titulo, i = d ? linha.indexOf(d) : -1;
+      if (i < 0) { c.fillText(linha, M, y); continue; }
+      // O pedaço em destaque sai em vermelho, como no título da página.
+      let x = M;
+      for (const [parte, cor] of [[linha.slice(0, i), "#14213A"], [d, "#D0211C"], [linha.slice(i + d.length), "#14213A"]]) {
+        c.fillStyle = cor; c.fillText(parte, x, y); x += c.measureText(parte).width;
+      }
+      c.fillStyle = "#14213A";
+    }
     y += 20;
     c.fillStyle = "#33415C"; c.font = fonteSub(sub);
     for (const linha of sobra) { y += sub * 1.32; c.fillText(linha, M, y); }
