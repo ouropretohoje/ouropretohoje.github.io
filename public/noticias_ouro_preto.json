@@ -1,5 +1,429 @@
 [
   {
+    "titulo_popular": "Patrimônio de vereador cresceu até 2.233% em Ouro Preto. E o seu?",
+    "destaque_titulo": "2.233%",
+    "resumo_simples": "Os valores foram declarados por eles mesmos à Justiça Eleitoral. Na mesma Câmara, seis vereadores já têm três mandatos ou mais, e um está lá há 17 anos. Ouro Preto precisa de renovação.",
+    "texto_completo": [
+      "Ouro Preto troca pouco de vereador. Das 15 cadeiras da Câmara, 12 são de gente que já tinha mandato antes da última eleição. Só três são de vereadores de primeiro mandato: Carlinhos Mendes, Ricardo Gringo e Titão.",
+      {
+        "imagem": "/images/materias/vereadores-cadeiras.webp",
+        "largura": 1080,
+        "altura": 1080,
+        "descricao": "Desenho de 15 cadeiras: 12 vermelhas, de vereadores que já tinham mandato, e 3 amarelas, dos que chegaram em 2025.",
+        "legenda": "Fonte: resultados das eleições no TSE."
+      },
+      "## Quem está há mais tempo",
+      "O campeão é Luiz Gonzaga do Morro. Ele está na Câmara sem parar desde janeiro de 2009. São cinco mandatos seguidos. Se for até o fim deste, em 2028, completa 20 anos de casa.",
+      {
+        "tabela": "Os seis mais antigos da Câmara",
+        "colunas": [
+          "Vereador",
+          "Mandatos",
+          "Tempo de casa"
+        ],
+        "linhas": [
+          [
+            {
+              "foto": "/images/vereadores/luiz-gonzaga.webp",
+              "destaque": "Luiz Gonzaga do Morro",
+              "textos": [
+                "PSB"
+              ]
+            },
+            {
+              "destaque": "5",
+              "textos": [
+                "desde 2009"
+              ]
+            },
+            {
+              "destaque": "17 anos e 11 meses"
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/kuruzu.webp",
+              "destaque": "Kuruzu",
+              "textos": [
+                "PT"
+              ]
+            },
+            {
+              "destaque": "4",
+              "textos": [
+                "2001 a 2008 e desde 2021"
+              ]
+            },
+            {
+              "destaque": "13 anos e 11 meses"
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/ze-do-binga.webp",
+              "destaque": "Zé do Binga",
+              "textos": [
+                "PV"
+              ]
+            },
+            {
+              "destaque": "4",
+              "textos": [
+                "desde 2013"
+              ]
+            },
+            {
+              "destaque": "13 anos e 11 meses"
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/luciano-barbosa.webp",
+              "destaque": "Luciano Barbosa",
+              "textos": [
+                "MDB"
+              ]
+            },
+            {
+              "destaque": "3",
+              "textos": [
+                "desde 2017"
+              ]
+            },
+            {
+              "destaque": "9 anos e 11 meses"
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/mercinho-gomes.webp",
+              "destaque": "Mercinho Gomes",
+              "textos": [
+                "MDB"
+              ]
+            },
+            {
+              "destaque": "3",
+              "textos": [
+                "desde 2017"
+              ]
+            },
+            {
+              "destaque": "9 anos e 11 meses"
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/vantuir.webp",
+              "destaque": "Vantuir",
+              "textos": [
+                "Avante"
+              ]
+            },
+            {
+              "destaque": "3",
+              "textos": [
+                "desde 2017"
+              ]
+            },
+            {
+              "destaque": "9 anos e 11 meses"
+            }
+          ]
+        ],
+        "legenda": "Tempo contado até 23 de dezembro de 2026, sem descontar licenças. Partido da eleição de 2024. Fotos: Divulgação/TSE."
+      },
+      "Somados, os seis passam de 75 anos de mandato. E quatro deles já comandaram a Casa: Kuruzu, Luiz Gonzaga, Zé do Binga e Vantuir, que é o presidente até 31 de dezembro.",
+      {
+        "imagem": "/images/materias/vereadores-linha-do-tempo.webp",
+        "largura": 1080,
+        "altura": 1290,
+        "descricao": "Linha do tempo de 2001 a 2026 com os mandatos de Luiz Gonzaga do Morro, Kuruzu, Zé do Binga, Luciano Barbosa, Mercinho Gomes e Vantuir.",
+        "legenda": "Fonte: resultados das eleições no TSE. Fotos: Divulgação/TSE."
+      },
+      "## A contribuição combina com tanto tempo?",
+      "Essa é a pergunta que cada morador tem o direito de fazer. Quem fica dez, quatorze ou dezoito anos no cargo precisa mostrar uma lista de resultados do mesmo tamanho.",
+      "Alguns fatos recentes ajudam a pensar. Os vereadores indicaram R$ 15,9 milhões em emendas no orçamento de 2026. Emenda é a fatia do dinheiro público que cada vereador escolhe onde gastar. O portal Mais Minas procurou o autor das 195 indicações e só conseguiu confirmar 15. A lei do orçamento não diz quem indicou o quê.",
+      "Foi também neste ano que passou o vale-alimentação de R$ 1.750 para vereadores, assessores e servidores da Câmara. E caiu a lei que proibia comprar bebida alcoólica com dinheiro público.",
+      "Tantos anos na Câmara melhoraram a sua rua, o seu posto de saúde, a escola do seu filho? Quem julga é você, que mora aqui e sabe o que mudou.",
+      "## O patrimônio que cresceu",
+      "Todo candidato precisa informar seus bens à Justiça Eleitoral. Comparamos a primeira e a última declaração com valor de cada um dos 15 vereadores. Estas são as seis maiores altas.",
+      {
+        "tabela": "As seis maiores altas de patrimônio",
+        "colunas": [
+          "Vereador",
+          "Quanto declarou",
+          "Alta"
+        ],
+        "linhas": [
+          [
+            {
+              "foto": "/images/vereadores/luciano-barbosa.webp",
+              "destaque": "Luciano Barbosa",
+              "textos": [
+                "MDB"
+              ]
+            },
+            {
+              "textos": [
+                "De R$ 15 mil em 2016",
+                "Para R$ 350 mil em 2024"
+              ]
+            },
+            {
+              "destaque": "▲ 2.233%",
+              "textos": [
+                "1.487% sem a inflação"
+              ],
+              "alta": true
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/lilian-franca.webp",
+              "destaque": "Lílian França",
+              "textos": [
+                "PP"
+              ]
+            },
+            {
+              "textos": [
+                "De R$ 183 mil em 2012",
+                "Para R$ 3,6 milhões em 2026"
+              ]
+            },
+            {
+              "destaque": "▲ 1.869%",
+              "textos": [
+                "806% sem a inflação"
+              ],
+              "alta": true
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/ze-do-binga.webp",
+              "destaque": "Zé do Binga",
+              "textos": [
+                "PV"
+              ]
+            },
+            {
+              "textos": [
+                "De R$ 24 mil em 2008",
+                "Para R$ 238 mil em 2024"
+              ]
+            },
+            {
+              "destaque": "▲ 892%",
+              "textos": [
+                "306% sem a inflação"
+              ],
+              "alta": true
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/luiz-gonzaga.webp",
+              "destaque": "Luiz Gonzaga do Morro",
+              "textos": [
+                "PSB"
+              ]
+            },
+            {
+              "textos": [
+                "De R$ 78 mil em 2008",
+                "Para R$ 629 mil em 2024"
+              ]
+            },
+            {
+              "destaque": "▲ 704%",
+              "textos": [
+                "229% sem a inflação"
+              ],
+              "alta": true
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/alex-brito.webp",
+              "destaque": "Alex Brito",
+              "textos": [
+                "PDT"
+              ]
+            },
+            {
+              "textos": [
+                "De R$ 86,5 mil em 2020",
+                "Para R$ 675 mil em 2024"
+              ]
+            },
+            {
+              "destaque": "▲ 680%",
+              "textos": [
+                "500% sem a inflação"
+              ],
+              "alta": true
+            }
+          ],
+          [
+            {
+              "foto": "/images/vereadores/alessandro-sandrinho.webp",
+              "destaque": "Alessandro Sandrinho",
+              "textos": [
+                "PP"
+              ]
+            },
+            {
+              "textos": [
+                "De R$ 361 mil em 2016",
+                "Para R$ 865 mil em 2024"
+              ]
+            },
+            {
+              "destaque": "▲ 140%",
+              "textos": [
+                "63% sem a inflação"
+              ],
+              "alta": true
+            }
+          ]
+        ],
+        "legenda": "Atenção: parte da alta de Lílian França pode ser de bens que antes apareciam na declaração do marido. Veja a explicação mais abaixo. Fonte: declarações dos candidatos ao TSE. Valores arredondados. Os períodos são diferentes, porque cada um começou a se candidatar em um ano. Fotos: Divulgação/TSE."
+      },
+      "Porcentagem muito alta costuma nascer de um valor inicial baixo. Por isso é bom olhar também quanto cada um passou a declarar a mais, em reais.",
+      {
+        "imagem": "/images/materias/vereadores-alta-em-reais.webp",
+        "largura": 1080,
+        "altura": 1260,
+        "descricao": "Barras com o aumento em reais: Lílian França 3,4 milhões, Alex Brito 588 mil, Luiz Gonzaga do Morro 551 mil, Alessandro Sandrinho 504 mil, Luciano Barbosa 335 mil e Zé do Binga 214 mil.",
+        "legenda": "Fonte: declarações dos candidatos ao TSE. Fotos: Divulgação/TSE."
+      },
+      "## De onde veio a diferença, segundo as declarações",
+      "Luciano Barbosa: a parte dele em uma construtora passou de R$ 10 mil, em 2016, para R$ 200 mil, em 2020. Em 2024 entrou ainda uma casa de R$ 120 mil.",
+      "Lílian França: o salto aconteceu entre 2018 e 2020, antes de ela ser vereadora, mas durante o mandato do marido, o ex-vereador Wander Albuquerque. Em 2020 ela declarou uma casa de R$ 1,5 milhão e um sítio de R$ 2 milhões. O sítio não apareceu em 2024 e voltou em 2026.",
+      "A casa já estava na declaração de Wander em 2016, por R$ 500 mil. Por isso, parte da alta pode ser de bens que o casal já tinha. Cabe a ela explicar.",
+      "Zé do Binga: em 2008 declarou um carro. Em 2024, uma casa de R$ 200 mil e dois carros.",
+      "Luiz Gonzaga do Morro: entre 2020 e 2024 entraram um apartamento de R$ 235 mil e uma aplicação de R$ 115 mil.",
+      "Alex Brito: em 2024, já no fim do primeiro mandato, apareceram duas casas, que somam R$ 600 mil.",
+      "Alessandro Sandrinho: parte da alta é de antes do primeiro mandato. Em 2024 entrou uma propriedade rural de R$ 300 mil.",
+      "É preciso ser justo: patrimônio maior não é prova de nada errado. Pode vir de salário, herança, financiamento, venda ou correção de valor. Os números são os que os próprios candidatos informaram. Mas quem vive de voto e recebe do povo deve explicação ao povo.",
+      "## Por que a renovação é necessária",
+      "Presidente, governador e prefeito só podem ser reeleitos uma vez seguida. Para vereador não existe limite: ele pode ficar no cargo a vida toda, se for eleito. Quem pode renovar a Câmara é o eleitor, e mais ninguém.",
+      "Mandato não é profissão nem cadeira cativa. Quando os nomes são quase sempre os mesmos, os acordos se repetem, a fiscalização perde força e a cidade se acostuma com pouco. Gente nova traz perguntas novas.",
+      "Nem a saída de Naércio Ferreira para a Prefeitura muda isso. O suplente que deve assumir, Reginaldo do Tavico, já foi vereador de 2021 a 2024.",
+      "Renovar também não é trocar por trocar. É comparar o que cada um prometeu com o que entregou. Quem trabalhou bem tem como mostrar. Quem não tem o que mostrar precisa dar lugar a outro. Para mim, Ouro Preto precisa dessa renovação.",
+      "## Mapa mental: as maiores altas",
+      {
+        "imagem": "/images/materias/vereadores-mapa-mental.webp",
+        "largura": 1080,
+        "altura": 1960,
+        "descricao": "Mapa mental com as seis maiores altas de patrimônio declarado: Luciano Barbosa 2.233%, Lílian França 1.869%, Zé do Binga 892%, Luiz Gonzaga do Morro 704%, Alex Brito 680% e Alessandro Sandrinho 140%.",
+        "legenda": "Fonte: declarações dos candidatos ao TSE. Altas sem descontar a inflação. Fotos: Divulgação/TSE."
+      },
+      "Esta matéria usa documentos públicos. O espaço está aberto a todos os vereadores citados. A resposta de cada um será publicada aqui."
+    ],
+    "o_que_muda_na_sua_vida": "É o vereador que fiscaliza o prefeito, vota o orçamento e aprova as leis da cidade. Se a Câmara não se renova e não presta contas, quem paga é você, no posto de saúde, na rua e no imposto. Os bens de qualquer candidato podem ser vistos de graça no site DivulgaCandContas, do TSE.",
+    "fiscal_cobra": "Senhores vereadores, mostrem ao povo o que fizeram em tantos anos de Câmara: leis, fiscalizações e o destino de cada emenda, com nome e valor. E expliquem, com documentos, como o patrimônio cresceu. Quem não deve não teme. Mandato é emprestado pelo povo, e Ouro Preto precisa de renovação.",
+    "categoria": "Câmara e Leis",
+    "data": "2026-12-23",
+    "fonte_nome": "Tribunal Superior Eleitoral (TSE)",
+    "link_original": "https://divulgacandcontas.tse.jus.br/divulga/",
+    "fontes": [
+      {
+        "nome": "TSE: bens de Luiz Gonzaga do Morro, 2008",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/14422/46402/2008/49212"
+      },
+      {
+        "nome": "TSE: bens de Luiz Gonzaga do Morro, 2024",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2045202024/130002154191/2024/49212"
+      },
+      {
+        "nome": "TSE: bens de Zé do Binga, 2008",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/14422/60709/2008/49212"
+      },
+      {
+        "nome": "TSE: bens de Zé do Binga, 2024",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2045202024/130002026107/2024/49212"
+      },
+      {
+        "nome": "TSE: bens de Luciano Barbosa, 2016",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2/130000027823/2016/49212"
+      },
+      {
+        "nome": "TSE: bens de Luciano Barbosa, 2024",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2045202024/130002369066/2024/49212"
+      },
+      {
+        "nome": "TSE: bens de Lílian França, 2020",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2030402020/130001184105/2020/49212"
+      },
+      {
+        "nome": "TSE: bens de Lílian França, 2024",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2045202024/130002056093/2024/49212"
+      },
+      {
+        "nome": "TSE: bens de Lílian França, 2026",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/20322002026/130002547839/2026/MG"
+      },
+      {
+        "nome": "TSE: bens de Alex Brito, 2020",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2030402020/130001189819/2020/49212"
+      },
+      {
+        "nome": "TSE: bens de Alex Brito, 2024",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2045202024/130002056337/2024/49212"
+      },
+      {
+        "nome": "TSE: bens de Alessandro Sandrinho, 2016",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2/130000042537/2016/49212"
+      },
+      {
+        "nome": "TSE: bens de Alessandro Sandrinho, 2024",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2045202024/130002056095/2024/49212"
+      },
+      {
+        "nome": "TSE: bens de Lílian França, 2018",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2022802018/130000626893/2018/MG"
+      },
+      {
+        "nome": "TSE: bens de Wander Albuquerque, 2016",
+        "link": "https://divulgacandcontas.tse.jus.br/divulga/#/candidato/SUDESTE/MG/2/130000035100/2016/49212"
+      },
+      {
+        "nome": "TSE: dados abertos de 2012 (bens de Lílian França)",
+        "link": "https://dadosabertos.tse.jus.br/dataset/candidatos-2012"
+      },
+      {
+        "nome": "Banco Central: inflação (IPCA)",
+        "link": "https://api.bcb.gov.br/dados/serie/bcdata.sgs.433/dados?formato=json&dataInicial=01/01/2008&dataFinal=31/12/2026"
+      },
+      {
+        "nome": "Mais Minas: emendas dos vereadores somam R$ 15,9 milhões",
+        "link": "https://maisminas.com.br/noticias-de-ouro-preto/emendas-dos-vereadores-de-ouro-preto-somam-r-159-milhoes-em-2026-e-92-nao-tem-autor-revelado/"
+      },
+      {
+        "nome": "Mais Minas: vale-alimentação e bebidas alcoólicas",
+        "link": "https://maisminas.com.br/noticias-de-ouro-preto/reportagens-do-mais-minas-sobre-vale-alimentacao-e-bebidas-alcoolicas-dominam-sessao-da-camara-de-ouro-preto/"
+      },
+      {
+        "nome": "Mais Minas: histórico dos presidentes da Câmara",
+        "link": "https://maisminas.com.br/noticias-de-ouro-preto/camara-de-ouro-preto-elege-presidente-na-terca-15-relembre-o-historico-da-presidencia-desde-1973/"
+      },
+      {
+        "nome": "Jornal Geraes: Naércio Ferreira vai para a Secretaria",
+        "link": "https://jornalgeraes.com.br/naercio-ferreira-secretaria-desenvolvimento-social-ouro-preto/"
+      },
+      {
+        "nome": "O Liberal: parentesco de Wander Albuquerque e Lílian França",
+        "link": "https://oliberalinconfidentes.com.br/ouro-preto/comunidade-se-despede-de-maria-perpetua-de-albuquerque/"
+      }
+    ],
+    "url_imagem": "/images/materias/vereadores-capa.webp",
+    "foto_inteira": true,
+    "credito_imagem": "Montagem com fotos de Divulgação/TSE. Alta entre a primeira e a última declaração de bens, sem descontar a inflação."
+  },
+  {
     "titulo_popular": "Opinião: Naércio prometeu fiscalizar o prefeito e aceitou trabalhar para ele",
     "resumo_simples": "Em novembro, a promessa em Coelhos era fiscalizar a Prefeitura. Em dezembro, o vereador aceitou um cargo nela. Para mim, Naércio Ferreira deu as costas ao povo ouropretano.",
     "texto_completo": [

@@ -87,7 +87,12 @@
 
   // Link que troca de página sem recarregar. Abrir em outra aba continua funcionando.
   function rota(props, ...filhos) { return el("a", { ...props, "data-rota": "" }, ...filhos); }
-  const linkMateria = (n) => rota({ class: "titulo-link", href: `/materia/${n.slug}` }, n.titulo_popular);
+  // Campo opcional "destaque_titulo": o pedaço do título que aparece em vermelho.
+  function titulo(n) {
+    const t = n.titulo_popular, d = n.destaque_titulo, i = d ? t.indexOf(d) : -1;
+    return i < 0 ? [t] : [t.slice(0, i), el("span", { class: "vermelho" }, d), t.slice(i + d.length)];
+  }
+  const linkMateria = (n) => rota({ class: "titulo-link", href: `/materia/${n.slug}` }, ...titulo(n));
   const enderecoAssunto = (c) => (c ? `/?assunto=${encodeURIComponent(c)}` : "/");
 
   function cartao(n, tipo = "cartao") {
@@ -103,10 +108,37 @@
       "aria-label": `${textoDoBotao(n)}: ${n.titulo_popular} (abre em outra aba)`
     }, textoDoBotao(n)) : null;
   }
-  // Campos opcionais, para matérias mais completas: "texto_completo" (parágrafos; "## " vira subtítulo) e "fontes".
-  const paragrafos = (n) => (Array.isArray(n.texto_completo) ? n.texto_completo.map(String) : []);
-  const textoCompleto = (n) => (paragrafos(n).length
-    ? el("div", { class: "texto" }, ...paragrafos(n).map((p) => (p.startsWith("## ") ? el("h3", {}, p.slice(3)) : el("p", {}, p)))) : null);
+  // Campos opcionais, para matérias mais completas: "texto_completo" e "fontes".
+  // Em "texto_completo", cada item é um parágrafo ("## " vira subtítulo), uma imagem
+  // { imagem, descricao, largura, altura, legenda } ou uma tabela { tabela, colunas, linhas, legenda }.
+  // Cada célula é um texto ou { foto, destaque, textos, alta }; "alta" pinta a célula de vermelho.
+  const pedacos = (n) => (Array.isArray(n.texto_completo) ? n.texto_completo : []);
+  const paragrafos = (n) => pedacos(n).filter((p) => typeof p === "string");
+
+  function imagemNoTexto(p) {
+    const src = imagemSegura(p.imagem);
+    return el("figure", { class: "ilustracao" },
+      el("a", { href: src, target: "_blank", rel: "noopener", "aria-label": "Ver a imagem em tamanho grande (abre em outra aba)" },
+        el("img", { src, alt: p.descricao || "", width: p.largura, height: p.altura, loading: "lazy", decoding: "async" })),
+      p.legenda ? el("figcaption", {}, p.legenda) : null);
+  }
+  function celula(c, primeira) {
+    const d = typeof c === "object" && c ? c : { textos: [String(c)] };
+    return el(primeira ? "th" : "td", { scope: primeira ? "row" : null, class: d.alta ? "alta" : null },
+      d.foto ? el("img", { src: imagemSegura(d.foto), alt: "", width: 240, height: 240, loading: "lazy", decoding: "async" }) : null,
+      d.destaque ? el("b", {}, d.destaque) : null, ...(d.textos || []).map((t) => el("span", {}, t)));
+  }
+  const tabelaNoTexto = (p) => el("div", { class: "tabela" }, el("table", {}, el("caption", {}, p.tabela),
+    el("thead", {}, el("tr", {}, ...p.colunas.map((c) => el("th", { scope: "col" }, c)))),
+    el("tbody", {}, ...p.linhas.map((l) => el("tr", {}, ...l.map((c, i) => celula(c, i === 0)))))),
+  p.legenda ? el("p", { class: "nota" }, p.legenda) : null);
+  function pedaco(p) {
+    if (p && p.imagem) return imagemNoTexto(p);
+    if (p && p.tabela && Array.isArray(p.colunas) && Array.isArray(p.linhas)) return tabelaNoTexto(p);
+    const t = typeof p === "string" ? p : "";
+    return t.startsWith("## ") ? el("h3", {}, t.slice(3)) : el("p", {}, t);
+  }
+  const textoCompleto = (n) => (pedacos(n).length ? el("div", { class: "texto" }, ...pedacos(n).map(pedaco)) : null);
   function listaDeFontes(n) {
     const boas = (Array.isArray(n.fontes) ? n.fontes : []).filter((f) => f && f.nome && enderecoSeguro(f.link));
     return boas.length ? el("div", { class: "lista-fontes" }, el("b", {}, "Fontes desta matéria"),
@@ -357,7 +389,7 @@
     $("materia").replaceChildren(...[
       el("header", { class: "materia-topo" },
         el("button", { type: "button", class: "voltar", onclick: () => (history.state?.interna ? history.back() : ir("/")) }, "‹ Voltar"),
-        chapeu(n), el("h1", { tabindex: -1 }, n.titulo_popular), el("p", { class: "resumo" }, n.resumo_simples),
+        chapeu(n), el("h1", { tabindex: -1 }, ...titulo(n)), el("p", { class: "resumo" }, n.resumo_simples),
         el("p", { class: "assinatura" }, quando(n), " · Fonte: ", n.fonte_nome)),
       el("div", { class: "partilha", role: "group", "aria-label": "Compartilhar" }, ...botoesDePartilha(n, noInsta, true)),
       el("figure", {}, foto(n, true), n.credito_imagem ? el("figcaption", {}, n.credito_imagem) : null),
