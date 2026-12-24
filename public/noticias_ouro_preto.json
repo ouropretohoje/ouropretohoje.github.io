@@ -1,5 +1,149 @@
 [
   {
+    "titulo_popular": "Prefeitura deve R$ 8,1 milhões à Santa Casa, e o contrato vence em 5 de janeiro",
+    "resumo_simples": "O secretário de Saúde confirmou a dívida, mas não disse quando ela será paga. O contrato que mantém o atendimento do SUS no hospital de Ouro Preto está perto do fim, e a renovação ainda não apareceu no Diário Oficial.",
+    "texto_completo": [
+      "A Prefeitura de Ouro Preto deve cerca de R$ 8,1 milhões à Santa Casa. A informação foi confirmada pelo secretário municipal de Saúde, Leandro Moreira, ao Jornal Fonte Zero. Não há data para o pagamento.",
+      "O momento é delicado. O contrato entre a Prefeitura e o hospital vence em 5 de janeiro de 2027, segundo o Diário Oficial. Procuramos a renovação nas edições publicadas até 23 de dezembro e não encontramos.",
+      "## O que o secretário disse",
+      "Leandro Moreira afirmou que a dívida se acumulou por causa da dificuldade financeira do município. Segundo ele, quase não há o que cortar nesse contrato, porque boa parte do dinheiro paga internações. É gente em estado grave, que precisa do leito.",
+      "Ele contou que já houve reuniões e que o hospital também conversou com o prefeito Angelo Oswaldo. A ideia é fechar um acordo ainda neste ano ou no começo de 2027. O secretário disse que a Prefeitura quer manter os serviços e acertar as contas.",
+      "Três respostas ficaram faltando: quais meses estão atrasados, quais serviços não foram pagos e de onde vai sair o dinheiro.",
+      "## O tamanho da conta",
+      "Consultamos as edições de 2026 do Diário Oficial. Em março, foi publicada a renovação do contrato por 12 meses, no valor de R$ 58,3 milhões. Ela vale até 5 de janeiro. Durante o ano, o contrato também recebeu outros reforços:",
+      {
+        "tabela": "O contrato com a Santa Casa em 2026",
+        "colunas": [
+          "Publicação",
+          "O que mudou",
+          "Valor"
+        ],
+        "linhas": [
+          [
+            "7 de janeiro",
+            "7º aditivo: reforço",
+            {
+              "destaque": "R$ 2.852.147,89"
+            }
+          ],
+          [
+            "5 de março",
+            "8º aditivo: reforço",
+            {
+              "destaque": "R$ 541.720,08"
+            }
+          ],
+          [
+            "26 de março",
+            "9º aditivo: renovação por 12 meses",
+            {
+              "destaque": "R$ 58.285.064,73"
+            }
+          ],
+          [
+            "22 de outubro",
+            "10º aditivo: reforço",
+            {
+              "destaque": "R$ 1.500.000,00"
+            }
+          ],
+          [
+            "3 de novembro",
+            "11º aditivo: reforço",
+            {
+              "destaque": "R$ 2.838.654,95"
+            }
+          ]
+        ],
+        "legenda": "Fonte: Diário Oficial de Ouro Preto. Aditivo é uma mudança no contrato. Os valores são os contratados, não os que já foram pagos."
+      },
+      "Para ter uma ideia: R$ 58,3 milhões por ano dão quase R$ 4,9 milhões por mês. Por essa conta, que é nossa, a dívida equivale a cerca de um mês e 20 dias de contrato. É só uma comparação, porque a Prefeitura não informou quais meses estão em aberto.",
+      "O dinheiro do contrato não sai todo do cofre da cidade. Os códigos publicados no Diário Oficial indicam verba do governo federal, do Estado e do próprio município. Em outubro, o prefeito disse que a Prefeitura repassa R$ 2 milhões por mês ao hospital. Falta esclarecer qual dessas partes está atrasada.",
+      "## Por que isso importa",
+      "A Santa Casa é o hospital da cidade. Funciona 24 horas e tem 136 leitos, sendo 98 do SUS, segundo o jornal O Liberal. A Prefeitura afirma que cerca de 70% dos atendimentos são pelo SUS. O hospital também recebe pacientes de cidades vizinhas.",
+      "O serviço cresceu. Em setembro, foi inaugurado o setor de hemodinâmica, que faz exames e tratamentos do coração, como cateterismo e angioplastia. De acordo com o secretário, há pacientes atendidos aqui em Ouro Preto quase na mesma semana, sem esperar vaga em Belo Horizonte. É um avanço importante. Mas serviço novo precisa de pagamento em dia para continuar.",
+      "Até agora, não encontramos informação de que a dívida tenha prejudicado o atendimento. O Fonte Zero informou que procura o hospital para saber se ela afeta a compra de material, o salário dos funcionários ou os procedimentos.",
+      "## A cidade já viu esse filme",
+      "Um contrato assinado em 2013 entre a Prefeitura e a Santa Casa não foi cumprido pelo município. O caso foi parar na Justiça. Só em novembro de 2024, já na gestão de Angelo Oswaldo, foi assinada a lei que autorizou um acordo de R$ 5,3 milhões. A dívida cresceu com juros e correção, e o dinheiro também cobriu honorários de advogados.",
+      "Na época, o prefeito criticou quem deixou a conta para trás e falou em “inadimplência do Município”. Dois anos depois, é a gestão dele que tem uma dívida ainda maior com o mesmo hospital.",
+      "Há outro alerta. Em junho de 2015, a Santa Casa chegou a suspender o atendimento de urgência por falta de dinheiro. Nada indica que isso vá se repetir agora. Mas mostra o que está em jogo quando a conta do hospital não fecha.",
+      "## Uma dívida entre outras",
+      "A Santa Casa não é a única na fila. Em novembro, a Prefeitura tinha cerca de R$ 83,8 milhões em serviços e produtos já entregues e ainda não pagos, segundo o Jornal Geraes, que consultou o Portal da Transparência. Não sabemos se a dívida com o hospital está toda dentro desse valor.",
+      "Com o consórcio de saúde ICISMEP, a Prefeitura já fez um acordo e dividiu o débito em seis parcelas, segundo o secretário. Com a Santa Casa, ainda não.",
+      "A Prefeitura atribui o aperto à queda na arrecadação. O prefeito cita o fechamento da Mina de Fábrica, com perda estimada de R$ 6 milhões por mês, e dívidas de gestões anteriores.",
+      "## O que falta responder",
+      "O contrato será renovado antes de 5 de janeiro? O atendimento está garantido depois dessa data? Quando a dívida será paga, e em quantas parcelas? São perguntas simples, e quem depende do SUS precisa das respostas agora.",
+      "O site ainda não ouviu a Prefeitura nem a Santa Casa. Se quiserem responder, a resposta será publicada aqui."
+    ],
+    "o_que_muda_na_sua_vida": "Hoje, nada muda: não há aviso de corte, e quem precisa do hospital deve procurar atendimento normalmente. Mas é na Santa Casa que o morador se interna, opera e trata o coração pelo SUS. Por isso, vale acompanhar o pagamento e a renovação do contrato.",
+    "fiscal_cobra": "Hospital não pode viver de promessa. Para mim, conta de internação vem antes de qualquer outra, porque doença não espera a Prefeitura se organizar. Prefeito Angelo Oswaldo, o senhor já pagou caro por um contrato que outra gestão não cumpriu. Não deixe a mesma herança para a próxima. Publique três coisas: os meses que estão atrasados, a data do pagamento e a renovação do contrato. Vereadores, cobrem essa resposta antes do dia 5.",
+    "categoria": "Prefeitura e Obras",
+    "data": "2026-12-24",
+    "fonte_nome": "Jornal Fonte Zero e Diário Oficial de Ouro Preto",
+    "link_original": "https://www.jornalfontezeroop.com/post/prefeitura-de-ouro-preto-deve-r-8-milh%C3%B5es-%C3%A0-santa-casa-e-negocia-pagamento",
+    "fontes": [
+      {
+        "nome": "Jornal Fonte Zero: secretário confirma a dívida",
+        "link": "https://www.jornalfontezeroop.com/post/prefeitura-de-ouro-preto-deve-r-8-milh%C3%B5es-%C3%A0-santa-casa-e-negocia-pagamento"
+      },
+      {
+        "nome": "Diário Oficial, 26/03/2026: contrato de R$ 58,3 milhões, até 05/01/2027",
+        "link": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3901"
+      },
+      {
+        "nome": "Diário Oficial, 07/01/2026: 7º aditivo",
+        "link": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3848"
+      },
+      {
+        "nome": "Diário Oficial, 05/03/2026: 8º aditivo",
+        "link": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/3886"
+      },
+      {
+        "nome": "Diário Oficial, 22/10/2026: 10º aditivo",
+        "link": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4043"
+      },
+      {
+        "nome": "Diário Oficial, 03/11/2026: 11º aditivo",
+        "link": "https://www.ouropreto.mg.gov.br/transparencia/diario-publicacoes/4049"
+      },
+      {
+        "nome": "Prefeitura: acordo de R$ 5,3 milhões em 2024",
+        "link": "https://www.ouropreto.mg.gov.br/noticia/4417"
+      },
+      {
+        "nome": "Mais Minas: a origem da dívida de 2013",
+        "link": "https://maisminas.com.br/noticias-de-ouro-preto/ouro-preto-firma-acordo-repasse-de-r53-milhoes-a-santa-casa-de-misericordia/"
+      },
+      {
+        "nome": "Prefeitura: 70% dos atendimentos são pelo SUS",
+        "link": "https://www.ouropreto.mg.gov.br/noticia/5557"
+      },
+      {
+        "nome": "O Liberal: leitos do hospital",
+        "link": "https://oliberalinconfidentes.com.br/ouro-preto/ouro-preto-garante-recursos-para-ampliar-estrutura-da-santa-casa-e-recebe-novos-veiculos-para-a-saude/"
+      },
+      {
+        "nome": "Jornal Geraes: inauguração da hemodinâmica",
+        "link": "https://jornalgeraes.com.br/hemodinamica-santa-casa-ouro-preto/"
+      },
+      {
+        "nome": "Jornal Geraes: contas a pagar da Prefeitura",
+        "link": "https://jornalgeraes.com.br/renato-zoroastro-despesas-situacao-fiscal-de-ouro-preto/"
+      },
+      {
+        "nome": "Jornal Geraes: prefeito fala da arrecadação",
+        "link": "https://jornalgeraes.com.br/arrecadacao-dividas-contas-ouro-preto/"
+      },
+      {
+        "nome": "Hoje em Dia, 2015: urgência suspensa",
+        "link": "https://www.hojeemdia.com.br/horizontes/sem-recursos-financeiros-santa-casa-de-ouro-preto-suspende-urg%C3%AAncia-e-emerg%C3%AAncia-1.308851"
+      }
+    ],
+    "url_imagem": "/images/materias/santa-casa-divida.webp",
+    "foto_inteira": true,
+    "credito_imagem": "Montagem sobre foto de arquivo de Ouro Preto. Foto: Leandro Neumann Ciuffo / Wikimedia Commons (CC BY 2.0)"
+  },
+  {
     "titulo_popular": "Ouro Preto está em alerta vermelho de calor; INMET cancelou o de tempestade",
     "resumo_simples": "O aviso amarelo de tempestade que valia até esta quinta (24) foi cancelado pelo próprio INMET. O que vale agora é mais grave: alerta vermelho de onda de calor até segunda (28), com máxima de 35 °C.",
     "texto_completo": [
