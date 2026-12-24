@@ -1,5 +1,124 @@
 [
   {
+    "titulo_popular": "Ouro Preto está em alerta vermelho de calor; INMET cancelou o de tempestade",
+    "resumo_simples": "O aviso amarelo de tempestade que valia até esta quinta (24) foi cancelado pelo próprio INMET. O que vale agora é mais grave: alerta vermelho de onda de calor até segunda (28), com máxima de 35 °C.",
+    "texto_completo": [
+      "Se você recebeu a notícia de que Ouro Preto está em alerta amarelo de tempestade nesta quinta-feira (24), atenção: esse aviso foi cancelado. Quem cancelou foi o próprio INMET, o Instituto Nacional de Meteorologia.",
+      "No lugar da tempestade, a preocupação agora é o calor. A cidade está em alerta vermelho de onda de calor, o nível mais alto do instituto, chamado de “grande perigo”.",
+      "## O que aconteceu com o alerta amarelo",
+      "O aviso de tempestade ia da 0h de quarta (23) até as 23h59 desta quinta. Falava em chuva de até 50 milímetros por dia, vento de 40 a 60 km/h e granizo. Ouro Preto estava na lista, e vários sites deram a notícia.",
+      "Depois, o INMET cancelou esse aviso. Na consulta que fizemos na manhã desta quinta, nenhum alerta de tempestade incluía Ouro Preto.",
+      "Isso não quer dizer que não vai chover. Para a tarde desta quinta, a previsão ainda fala em pancadas de chuva isoladas. O que não existe, neste momento, é um alerta de tempestade para a cidade.",
+      "## O que vale agora: alerta vermelho de calor",
+      "O aviso começou na quarta (23), às 12h25, e vai até segunda (28), às 18h. Ele é usado quando a temperatura fica 5 °C acima da média por mais de cinco dias. O INMET avisa que há risco à saúde.",
+      "Ouro Preto não está sozinha. São 2.257 cidades no país, 820 delas em Minas. Mariana e Itabirito também estão na lista.",
+      {
+        "tabela": "Previsão para Ouro Preto",
+        "colunas": [
+          "Dia",
+          "Máxima",
+          "Mínima",
+          "Tempo"
+        ],
+        "linhas": [
+          [
+            {
+              "destaque": "Quinta (24)"
+            },
+            {
+              "destaque": "35 °C"
+            },
+            "19 °C",
+            "Chuva isolada à tarde"
+          ],
+          [
+            {
+              "destaque": "Sexta (25)"
+            },
+            {
+              "destaque": "34 °C"
+            },
+            "17 °C",
+            "Mais nuvens à tarde"
+          ],
+          [
+            {
+              "destaque": "Sábado (26)"
+            },
+            {
+              "destaque": "34 °C"
+            },
+            "17 °C",
+            "Muitas nuvens"
+          ],
+          [
+            {
+              "destaque": "Domingo (27)"
+            },
+            {
+              "destaque": "35 °C"
+            },
+            "18 °C",
+            "Poucas nuvens"
+          ],
+          [
+            {
+              "destaque": "Segunda (28)"
+            },
+            {
+              "destaque": "34 °C"
+            },
+            "18 °C",
+            "Poucas nuvens"
+          ]
+        ],
+        "legenda": "Fonte: INMET, consulta em 24 de dezembro de 2026, pela manhã. A previsão pode mudar."
+      },
+      "O ar também fica seco. Nesta quinta, a umidade pode cair a 20% na hora mais quente.",
+      "## Como se proteger",
+      "Beba água várias vezes ao dia, mesmo sem sede. Evite o sol entre 10h e 16h. Use roupa leve, chapéu e protetor solar. Diminua o álcool, que ajuda o corpo a perder água: vale lembrar disso na ceia.",
+      "Dê atenção especial a crianças, idosos e pessoas com pressão alta, diabetes ou outra doença crônica. Ofereça água a eles e passe para ver como está o vizinho que mora sozinho. Nunca deixe criança ou animal dentro do carro fechado.",
+      "## Quando pedir ajuda",
+      "Dor de cabeça, tontura, enjoo, pele quente e seca, pulso rápido e confusão mental podem ser sinais de insolação. É caso de atendimento médico imediato: ligue 192, do SAMU. Enquanto espera, leve a pessoa para um lugar fresco.",
+      "Se o tempo virar, não se abrigue debaixo de árvore nem use aparelhos ligados na tomada. Defesa Civil: 199. Bombeiros: 193.",
+      "Alertas mudam rápido. Antes de sair ou de repassar uma mensagem, confira no site avisos.inmet.gov.br."
+    ],
+    "o_que_muda_na_sua_vida": "O calor forte pega o Natal inteiro e vai até segunda. Se puder, deixe a caminhada, a obra e a compra na rua para o começo da manhã ou o fim da tarde. Guarde água para beber e cuide de quem é mais frágil.",
+    "fiscal_cobra": "Calor de 35 graus sem água na torneira não é só desconforto, é risco à saúde. Nesta semana, moradores de Cachoeira do Campo fecharam a BR-356 por falta de água. Prefeitura e Saneouro, qual é o plano para não faltar água até segunda-feira? Haverá caminhão-pipa de prontidão? Quem vai olhar pelos idosos que moram sozinhos e por quem trabalha debaixo do sol?",
+    "categoria": "Acontece na Cidade",
+    "data": "2026-12-24",
+    "fonte_nome": "INMET, Instituto Nacional de Meteorologia",
+    "link_original": "https://apiprevmet3.inmet.gov.br/avisos/rss/56826",
+    "fontes": [
+      {
+        "nome": "INMET: alerta vermelho de onda de calor, com a lista de cidades",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56826"
+      },
+      {
+        "nome": "INMET: cancelamento do aviso de tempestade (no documento, “Cancel”)",
+        "link": "https://apiprevmet3.inmet.gov.br/avisos/rss/56825"
+      },
+      {
+        "nome": "INMET: mapa dos avisos em vigor",
+        "link": "https://avisos.inmet.gov.br"
+      },
+      {
+        "nome": "Mais Minas: o alerta de tempestade antes do cancelamento",
+        "link": "https://maisminas.com.br/noticias-de-ouro-preto/inmet-emite-alerta-de-tempestade-para-ouro-preto-mariana-e-regiao-ate-a-vespera-de-natal/"
+      },
+      {
+        "nome": "Ministério da Saúde: cuidados na onda de calor",
+        "link": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/o/ondas-de-calor"
+      },
+      {
+        "nome": "Ministério da Saúde: sinais de insolação",
+        "link": "https://www.gov.br/saude/pt-br/assuntos/saude-de-a-a-z/i/insolacao"
+      }
+    ],
+    "url_imagem": "images/cidade/entardecer.webp",
+    "credito_imagem": "Entardecer em Ouro Preto. Foto de arquivo: enioprado / Wikimedia Commons (CC BY-SA 3.0)"
+  },
+  {
     "titulo_popular": "Carnaval de R$ 5,9 milhões: quem paga a conta se o patrocinador não vier?",
     "resumo_simples": "A festa enche a cidade e movimenta o comércio de Ouro Preto. Mas a Prefeitura está com as contas apertadas e deve R$ 8,1 milhões à Santa Casa. O dinheiro de empresas precisa entrar com mais força nessa conta.",
     "texto_completo": [
